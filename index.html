@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>rv — Typefaces</title>
-  <meta name="description" content="Open-source display typefaces by rv: Rondel and Fjellrune.">
+  <meta name="description" content="Open-source display typefaces by rv: Rondel, Fjellrune, Vektra and Arclight.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
@@ -15,6 +15,10 @@
     @font-face { font-family: "Rondel Ring"; src: url("assets/fonts/RondelRing-Regular.woff2") format("woff2"); font-display: swap; }
     @font-face { font-family: "Rondel Coin"; src: url("assets/fonts/RondelCoin-Regular.woff2") format("woff2"); font-display: swap; }
     @font-face { font-family: "Fjellrune"; src: url("assets/fonts/Fjellrune-Regular.woff2") format("woff2"); font-display: swap; }
+    @font-face { font-family: "Vektra"; src: url("assets/fonts/Vektra-Regular.woff2") format("woff2"); font-display: swap; }
+    @font-face { font-family: "Arclight"; font-weight: 300; src: url("assets/fonts/Arclight-Light.woff2") format("woff2"); font-display: swap; }
+    @font-face { font-family: "Arclight"; font-weight: 400; src: url("assets/fonts/Arclight-Regular.woff2") format("woff2"); font-display: swap; }
+    @font-face { font-family: "Arclight"; font-weight: 700; src: url("assets/fonts/Arclight-Bold.woff2") format("woff2"); font-display: swap; }
     .wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
     .hero { padding: 4rem 0 2.5rem; text-align: center; }
     .banner {
@@ -66,6 +70,9 @@
     .ring { font-family: "Rondel Ring", sans-serif; }
     .coin { font-family: "Rondel Coin", sans-serif; }
     .fjell { font-family: "Fjellrune", sans-serif; }
+    .vektra { font-family: "Vektra", sans-serif; }
+    .arc { font-family: "Arclight", sans-serif; letter-spacing: 0.04em; }
+    .arc-l { font-weight: 300; } .arc-b { font-weight: 700; }
     .card p { color: var(--muted); }
     .facts { list-style: none; display: grid; gap: 0.35rem; font-size: 0.92rem; color: var(--muted); }
     .facts li::before { content: "— "; color: var(--red); }
@@ -106,6 +113,8 @@
       <nav class="site-nav" aria-label="Site">
         <a href="rondel.html">Rondel</a>
         <a href="fjellrune.html">Fjellrune</a>
+        <a href="vektra.html">Vektra</a>
+        <a href="arclight.html">Arclight</a>
       </nav>
       <span class="spacer"></span>
       <button class="toggle" id="themeToggle" type="button" aria-label="Toggle light and dark mode">
@@ -168,6 +177,51 @@
             <a class="btn primary" href="fjellrune.html">Specimen</a>
             <a class="btn" href="https://github.com/q78717/font-fjellrune/releases/latest">Download</a>
             <a class="btn" href="https://github.com/q78717/font-fjellrune">Source</a>
+          </div>
+        </article>
+
+        <article class="card" aria-labelledby="vektra-title">
+          <h3 id="vektra-title">Vektra<span class="dot">.</span> <span class="ver">v2.000</span></h3>
+          <div class="sample" aria-hidden="true">
+            <div class="big vektra">Vektra</div>
+            <div class="row">
+              <span class="mono vektra">2049</span>
+              <span class="styles vektra">AVWMN</span>
+            </div>
+          </div>
+          <p>A minimal geometric sci-fi display typeface. Every letter, figure and symbol is built from straight lines and true circular arcs in one monoline stroke, with needle-sharp mitred apexes and solid triangular dots.</p>
+          <ul class="facts">
+            <li>One 60-unit stroke, flat-cut terminals, mitred joins</li>
+            <li>Triangular dots on <code>. : i j</code>, umlauts and dot accents</li>
+            <li>Google Fonts Latin Core; best at 24&nbsp;px and up</li>
+          </ul>
+          <div class="links">
+            <a class="btn primary" href="vektra.html">Specimen</a>
+            <a class="btn" href="https://github.com/q78717/font-vektra/releases/latest">Download</a>
+            <a class="btn" href="https://github.com/q78717/font-vektra">Source</a>
+          </div>
+        </article>
+
+        <article class="card" aria-labelledby="arclight-title">
+          <h3 id="arclight-title">Arclight<span class="dot">.</span> <span class="ver">v1.000 · 3 weights</span></h3>
+          <div class="sample" aria-hidden="true">
+            <div class="big arc">Arclight</div>
+            <div class="row">
+              <span class="mono arc">2049</span>
+              <span class="styles arc arc-l">Light</span>
+              <span class="styles arc arc-b">Bold</span>
+            </div>
+          </div>
+          <p>A monoline display typeface built from arcs and straights only. Every glyph is a single centre line stroked with round caps and joins, so the face keeps one stroke thickness everywhere: no contrast, no corners, no counters cut by hand.</p>
+          <ul class="facts">
+            <li><strong>Light</strong>, <strong>Regular</strong> and <strong>Bold</strong> from the same skeletons</li>
+            <li>Basic Latin, figures and punctuation, kerned</li>
+            <li>Best at 24&nbsp;px and up</li>
+          </ul>
+          <div class="links">
+            <a class="btn primary" href="arclight.html">Specimen</a>
+            <a class="btn" href="https://github.com/q78717/font-arclight/releases/latest">Download</a>
+            <a class="btn" href="https://github.com/q78717/font-arclight">Source</a>
           </div>
         </article>
 
