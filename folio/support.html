@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Folio Support</title>
+<meta name="description" content="Help and contact for Folio.">
+<style>
+  :root {
+    --bg: #f5f3ee; --fg: #0d1b2a; --muted: rgba(13,27,42,0.68); --rule: rgba(13,27,42,0.14); --card: #ffffff;
+    --primary: #3b5b8c; --accent: #d72638;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0d1b2a; --fg: #f5f3ee; --muted: rgba(245,243,238,0.70); --rule: rgba(245,243,238,0.14); --card: #13263a;
+      --primary: #8fb0e0; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0d1b2a; --fg: #f5f3ee; --muted: rgba(245,243,238,0.70); --rule: rgba(245,243,238,0.14); --card: #13263a;
+    --primary: #8fb0e0; color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--bg); color: var(--fg);
+    font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    -webkit-text-size-adjust: 100%;
+  }
+  main { max-width: 720px; margin: 0 auto; padding: 72px 16px 64px; }
+  header .brand { font: 600 14px/1 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .08em; color: var(--primary); text-transform: uppercase; }
+  header .brand b { color: var(--accent); }
+  h1 { font-size: 2rem; line-height: 1.2; margin: .4em 0 .2em; }
+  h2 { font-size: 1.2rem; margin: 2em 0 .4em; padding-top: 1em; border-top: 1px solid var(--rule); }
+  p, li { color: var(--fg); }
+  .meta { color: var(--muted); font-size: .95rem; margin: 0 0 2em; }
+  a { color: var(--primary); text-underline-offset: 3px; }
+  a:hover { color: var(--accent); }
+  .callout { background: var(--card); border: 1px solid var(--rule); border-top: 3px solid var(--accent); border-radius: 0; padding: 14px 16px; margin: 1.5em 0; }
+  ul { padding-left: 1.2em; }
+  code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .9em; }
+  footer { margin-top: 3em; padding-top: 1.5em; border-top: 1px solid var(--rule); color: var(--muted); font-size: .9rem; }
+  #theme-toggle {
+    position: fixed; top: 12px; right: 12px; z-index: 10;
+    width: 40px; height: 40px; border-radius: 6px; cursor: pointer;
+    border: none; background: var(--bg); color: var(--primary);
+    display: grid; place-items: center; font-size: 18px;
+  }
+  #theme-toggle:hover { color: var(--accent); }
+  #theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<button id="theme-toggle" type="button" aria-label="Toggle light or dark theme">◐</button>
+<main>
+<header><div class="brand"><b>#</b> Folio</div></header>
+<h1>Support</h1>
+<p class="meta">Help for Folio on iPhone and iPad</p>
+
+<h2>Contact</h2>
+<p>Report a problem or request a feature by opening an issue at <a href="https://github.com/q78717/app-md-folio/issues">github.com/q78717/app-md-folio/issues</a>. Please include your device model, iOS version, and Folio version (Settings → About Folio).</p>
+
+<h2>Frequently asked questions</h2>
+
+<p><strong>How do I open a folder of notes?</strong><br>
+Tap the folder-plus button on the home screen and choose a folder in Files or iCloud Drive. Folio remembers it under Recent; long-press to pin it.</p>
+
+<p><strong>Can I open Markdown from other apps?</strong><br>
+Yes. In Files, tap a <code>.md</code> file and choose Folio, or use Share → Open in Folio.</p>
+
+<p><strong>How does Presentation Mode split slides?</strong><br>
+Each horizontal rule (<code>---</code>) starts a new slide. Swipe, tap the screen edges, or use the arrow keys on a hardware keyboard.</p>
+
+<p><strong>Why can't Folio show an image in my document?</strong><br>
+Relative images load when the image sits next to the document in a folder you opened with Folio. Images in private GitHub repositories are not displayed.</p>
+
+<p><strong>Why does GitHub ask for access to private repositories?</strong><br>
+GitHub's <code>repo</code> permission is the only one that allows reading private repositories. Folio only reads files and never writes to GitHub.</p>
+
+<p><strong>How do I disconnect GitHub?</strong><br>
+Settings → GitHub → Disconnect Account. This removes the token from your device. You can also revoke Folio under GitHub → Settings → Applications.</p>
+<footer>Folio for iPhone and iPad · <a href="privacy.html">Privacy Policy</a> · <a href="support.html">Support</a></footer>
+</main>
+<script>
+(function () {
+  var root = document.documentElement, key = "theme";
+  try { var saved = localStorage.getItem(key); if (saved) root.setAttribute("data-theme", saved); } catch (e) {}
+  document.getElementById("theme-toggle").addEventListener("click", function () {
+    var current = root.getAttribute("data-theme") ||
+      (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    var next = current === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem(key, next); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>
