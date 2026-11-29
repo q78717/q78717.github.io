@@ -1,61 +1,43 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bookmarks Grid Privacy Policy</title>
-<meta name="description" content="Bookmarks Grid collects no personal data.">
-<style>
-  :root {
-    --bg: #f5f3ee; --fg: #0d1b2a; --muted: rgba(13,27,42,0.68); --rule: rgba(13,27,42,0.14); --card: #ffffff;
-    --primary: #3b5b8c; --accent: #d72638;
-    color-scheme: light;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #0d1b2a; --fg: #f5f3ee; --muted: rgba(245,243,238,0.70); --rule: rgba(245,243,238,0.14); --card: #13263a;
-      --primary: #8fb0e0; color-scheme: dark;
-    }
-  }
-  :root[data-theme="dark"] {
-    --bg: #0d1b2a; --fg: #f5f3ee; --muted: rgba(245,243,238,0.70); --rule: rgba(245,243,238,0.14); --card: #13263a;
-    --primary: #8fb0e0; color-scheme: dark;
-  }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; }
-  body {
-    background: var(--bg); color: var(--fg);
-    font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-    -webkit-text-size-adjust: 100%;
-  }
-  main { max-width: 720px; margin: 0 auto; padding: 72px 16px 64px; }
-  header .brand { font: 600 14px/1 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .08em; color: var(--primary); text-transform: uppercase; }
-  header .brand b { color: var(--accent); }
-  h1 { font-size: 2rem; line-height: 1.2; margin: .4em 0 .2em; }
-  h2 { font-size: 1.2rem; margin: 2em 0 .4em; padding-top: 1em; border-top: 1px solid var(--rule); }
-  p, li { color: var(--fg); }
-  .meta { color: var(--muted); font-size: .95rem; margin: 0 0 2em; }
-  a { color: var(--primary); text-underline-offset: 3px; }
-  a:hover { color: var(--accent); }
-  .callout { background: var(--card); border: 1px solid var(--rule); border-top: 3px solid var(--accent); border-radius: 0; padding: 14px 16px; margin: 1.5em 0; }
-  ul { padding-left: 1.2em; }
-  code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .9em; }
-  footer { margin-top: 3em; padding-top: 1.5em; border-top: 1px solid var(--rule); color: var(--muted); font-size: .9rem; }
-  #theme-toggle {
-    position: fixed; top: 12px; right: 12px; z-index: 10;
-    width: 40px; height: 40px; border-radius: 6px; cursor: pointer;
-    border: none; background: var(--bg); color: var(--primary);
-    display: grid; place-items: center; font-size: 18px;
-  }
-  #theme-toggle:hover { color: var(--accent); }
-  #theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bookmarks Grid Privacy Policy</title>
+  <meta name="description" content="Bookmarks Grid collects no personal data.">
+  <link rel="canonical" href="https://q78717.github.io/bookmarks-grid/privacy.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bookmarks Grid">
+  <meta property="og:title" content="Bookmarks Grid Privacy Policy">
+  <meta property="og:description" content="Bookmarks Grid collects no personal data.">
+  <meta property="og:url" content="https://q78717.github.io/bookmarks-grid/privacy.html">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230d1b2a'/%3E%3Crect x='6' y='6' width='8' height='8' fill='%23f5f3ee'/%3E%3Crect x='18' y='6' width='8' height='8' fill='%23f5f3ee'/%3E%3Crect x='6' y='18' width='8' height='8' fill='%23f5f3ee'/%3E%3Crect x='18' y='18' width='8' height='8' fill='%23d72638'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/product.css">
+  <script src="../assets/site.js"></script>
 </head>
 <body>
-<button id="theme-toggle" type="button" aria-label="Toggle light or dark theme">◐</button>
-<main>
-<header><div class="brand"><b>#</b> Bookmarks Grid</div></header>
-<h1>Privacy Policy</h1>
+  <header class="site-header">
+    <div class="inner">
+      <a class="site-logo" href="../" aria-label="rv — home">rv</a>
+      <nav class="site-nav" aria-label="Bookmarks Grid">
+        <a href="./">Overview</a>
+        <a href="./privacy.html" aria-current="page">Privacy</a>
+        <a href="./support.html">Support</a>
+      </nav>
+      <span class="spacer"></span>
+      <button class="toggle" id="themeToggle" type="button" aria-label="Toggle light and dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-13a1 1 0 0 1-1-1V1a1 1 0 0 1 2 0v2a1 1 0 0 1-1 1zm0 19a1 1 0 0 1-1-1v-2a1 1 0 0 1 2 0v2a1 1 0 0 1-1 1zM4.93 6.34a1 1 0 0 1-.7-.29L2.81 4.63a1 1 0 0 1 1.42-1.42l1.41 1.42a1 1 0 0 1-.71 1.71zm14.14 14.14a1 1 0 0 1-.7-.29l-1.42-1.42a1 1 0 0 1 1.42-1.41l1.41 1.41a1 1 0 0 1-.71 1.71zM3 13H1a1 1 0 0 1 0-2h2a1 1 0 0 1 0 2zm20 0h-2a1 1 0 0 1 0-2h2a1 1 0 0 1 0 2zM3.52 20.48a1 1 0 0 1-.71-1.71l1.42-1.42a1 1 0 0 1 1.41 1.42l-1.41 1.41a1 1 0 0 1-.71.3zM17.66 6.34a1 1 0 0 1-.71-1.71l1.41-1.42a1 1 0 0 1 1.42 1.42l-1.42 1.42a1 1 0 0 1-.7.29z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="prose">
+<section class="hero" style="padding-bottom:0"><span class="kicker">Bookmarks Grid</span></section>
+<h1>Privacy Policy<span class="dot">.</span></h1>
 <p class="meta">Effective November 29, 2026 · Applies to the Bookmarks Grid Chrome extension 1.0 and later</p>
 
 <div class="callout"><strong>Short version:</strong> Bookmarks Grid does not collect, sell, or share any personal or usage data. There are no accounts, analytics, ads, or remote code. Your bookmarks stay in Chrome.</div>
@@ -85,20 +67,17 @@
 
 <h2>Contact</h2>
 <p>Questions about privacy? See the <a href="support.html">Support page</a>.</p>
-<footer>Bookmarks Grid for Chrome · <a href="privacy.html">Privacy Policy</a> · <a href="support.html">Support</a></footer>
-</main>
-<script>
-(function () {
-  var root = document.documentElement, key = "theme";
-  try { var saved = localStorage.getItem(key); if (saved) root.setAttribute("data-theme", saved); } catch (e) {}
-  document.getElementById("theme-toggle").addEventListener("click", function () {
-    var current = root.getAttribute("data-theme") ||
-      (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-    var next = current === "dark" ? "light" : "dark";
-    root.setAttribute("data-theme", next);
-    try { localStorage.setItem(key, next); } catch (e) {}
-  });
-})();
-</script>
+
+    </div>
+
+    <footer class="site-footer">
+      <span>Bookmarks Grid · your bookmarks on every new tab. No accounts, no tracking.</span>
+      <nav aria-label="Footer">
+        <a href="./privacy.html">Privacy</a>
+        <a href="./support.html">Support</a>
+        <a href="../">More from rv</a>
+      </nav>
+    </footer>
+  </main>
 </body>
 </html>

@@ -3,7 +3,7 @@
 .hero { padding: 3.5rem 0 2rem; }
 .hero .kicker { font-size: 0.8rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--red); }
 .hero h1 { font-size: clamp(2.4rem, 7vw, 3.6rem); line-height: 1.08; margin: 0.4rem 0 0.8rem; }
-.hero h1 .dot { color: var(--red); }
+h1 .dot { color: var(--red); }
 .hero .lede { font-size: clamp(1.05rem, 2.6vw, 1.25rem); color: var(--muted); max-width: 44rem; }
 .hero .links { margin-top: 1.5rem; }
 h2.section {
