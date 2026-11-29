@@ -13,10 +13,8 @@
   <meta property="og:url" content="https://q78717.github.io/md-folio/privacy.html">
   <meta name="twitter:card" content="summary">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230d1b2a'/%3E%3Ctext x='5' y='23' font-family='Helvetica,Arial,sans-serif' font-weight='700' font-size='17' fill='%23f5f3ee'%3EM%3C/text%3E%3Ccircle cx='25' cy='21' r='2.6' fill='%23d72638'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="../assets/theme.css">
   <link rel="stylesheet" href="../assets/site.css">
   <link rel="stylesheet" href="../assets/product.css">
-  <script src="../assets/theme.js"></script>
   <script src="../assets/site.js"></script>
 </head>
 <body>
@@ -41,10 +39,10 @@
 
   <main class="wrap">
     <div class="prose">
-      <section class="hero hero--flush">
+      <section class="hero" style="padding-bottom:0">
         <span class="kicker">MD Folio</span>
         <h1>Privacy Policy<span class="dot">.</span></h1>
-        <p class="meta">Effective November 29, 2026 · Applies to MD Folio for Chrome 1.2 and later, Folio for Mac, and Folio for iPhone &amp; iPad 1.0 and later</p>
+        <p class="meta">Effective November 29, 2026 · Applies to MD Folio for Chrome 1.2 and later, MD Folio for Mac 2.0 and later, and MD Folio for iPhone &amp; iPad 1.0 and later</p>
       </section>
 
       <div class="callout"><strong>Short version:</strong> none of the MD Folio apps collect, sell or share personal data. There are no accounts, analytics, ads or tracking, and the developer runs no servers. Your documents stay where they are.</div>
@@ -65,30 +63,31 @@
       </ul>
       <p>Custom CSS you enter can reference remote resources (for example <code>@import</code> or <code>url()</code>), which your browser then loads. When you export to Word, images the document already shows are read again to embed them in the file.</p>
 
-      <h2 id="mac">Folio for Mac</h2>
+      <h2 id="mac">MD Folio for Mac</h2>
       <h3>Stored on your Mac</h3>
-      <p>Folio reads and writes the documents you open where they live. Its settings (theme, font size, window position, recent and pinned files and folders, and your GitHub token if you add one) are kept in Folio's settings file in your user Library on this Mac.</p>
-      <p>If you turn on settings sync, Folio writes a copy of that settings file, including the GitHub token if you added one, to a <code>Folio</code> folder in your iCloud Drive or Google Drive, so your own iCloud or Google account syncs it to your other computers. Folio does not contact those services itself.</p>
+      <p>MD Folio reads and writes the documents you open where they live. Its settings (theme, font size, window position, and recent and pinned files and folders) are kept in a settings file in your user Library on this Mac.</p>
+      <p>If you sign in to GitHub or add a token, the token is encrypted with the macOS Keychain and stored in its own file on this Mac. It is never part of the settings file and never leaves this Mac except in requests to GitHub.</p>
+      <p>If you turn on settings sync, MD Folio writes a copy of the settings file (without the GitHub token) to a <code>Folio</code> folder in your iCloud Drive or Google Drive, so your own iCloud or Google account syncs it to your other computers. MD Folio does not contact those services itself.</p>
       <h3>Network requests</h3>
       <ul>
-        <li><strong>GitHub (optional)</strong>: if you sign in or add a token, Folio talks to <code>github.com</code> and <code>api.github.com</code> to list your repositories and read their files. It only reads; it never writes to GitHub. Signing out in Settings removes the token.</li>
-        <li><strong>Update check</strong>: Folio checks for a newer version by reading a version file from <code>raw.githubusercontent.com</code>. Nothing about you or your documents is sent.</li>
+        <li><strong>GitHub (optional)</strong>: if you sign in or add a token, MD Folio talks to <code>github.com</code> and <code>api.github.com</code> to list your repositories and read their files. It only reads; it never writes to GitHub. Signing out in Settings removes the token.</li>
+        <li><strong>Update check</strong>: MD Folio checks for a newer version by reading a small version file from this website (<code>q78717.github.io</code>). Nothing about you or your documents is sent.</li>
       </ul>
       <p>Requests to GitHub are subject to the <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>.</p>
 
-      <h2 id="ios">Folio for iPhone &amp; iPad</h2>
+      <h2 id="ios">MD Folio for iPhone &amp; iPad</h2>
       <h3>Stored on your device</h3>
       <ul>
-        <li><strong>Documents</strong> you open are read directly from where they live (On My iPhone/iPad, iCloud Drive or another Files provider). Folio does not upload or copy them anywhere, except temporary copies it creates when you share or export.</li>
-        <li><strong>Recents and pins</strong>: file and folder names plus system bookmarks that let Folio reopen them, kept in the app's local preferences.</li>
+        <li><strong>Documents</strong> you open are read directly from where they live (On My iPhone/iPad, iCloud Drive or another Files provider). MD Folio does not upload or copy them anywhere, except temporary copies it creates when you share or export.</li>
+        <li><strong>Recents and pins</strong>: file and folder names plus system bookmarks that let MD Folio reopen them, kept in the app's local preferences.</li>
         <li><strong>Settings</strong> such as theme and font size, kept in local preferences.</li>
         <li>This data is removed when you delete the app. It may be included in your own encrypted device backups.</li>
       </ul>
       <h3>GitHub (optional)</h3>
       <ul>
-        <li>Sign-in uses GitHub's device authorization flow: you approve access on github.com, and Folio never sees your password.</li>
+        <li>Sign-in uses GitHub's device authorization flow: you approve access on github.com, and MD Folio never sees your password.</li>
         <li>The access token is stored in the iOS Keychain on this device only and is sent only to GitHub's API (<code>api.github.com</code>).</li>
-        <li>Folio uses it only to read your repository list and Markdown files. It never writes to GitHub.</li>
+        <li>MD Folio uses it only to read your repository list and Markdown files. It never writes to GitHub.</li>
         <li>Disconnecting in Settings → GitHub deletes the token and the repository list from the device. You can also revoke access under GitHub → Settings → Applications.</li>
       </ul>
 
