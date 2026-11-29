@@ -1,0 +1,94 @@
+/* rv shared theme: colour tokens (light/dark), theme toggle and "rv." badge.
+ * Used by every q78717.github.io page and by other rv apps (e.g. q-web), so it
+ * holds no page layout or resets. Pair with theme.js. Badge needs the
+ * "Dancing Script" 700 web font loaded by the page.
+ *
+ * Mode: follows prefers-color-scheme; a saved choice (localStorage "theme",
+ * applied by theme.js as <html data-theme="light|dark">) overrides it.
+ */
+:root {
+  --darknavy: #0d1b2a;
+  --offwhite: #f5f3ee;
+  --denim: #3b5b8c;
+  --red: #d72638;
+  /* Light */
+  --bg: var(--offwhite);
+  --fg: var(--darknavy);
+  --card: #ffffff;
+  --line: rgba(13, 27, 42, 0.14);
+  --muted: rgba(13, 27, 42, 0.68);
+  --link: var(--denim);
+  --sample: var(--fg);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: var(--darknavy);
+    --fg: var(--offwhite);
+    --card: #13263a;
+    --line: rgba(245, 243, 238, 0.14);
+    --muted: rgba(245, 243, 238, 0.70);
+    --link: #8fb0e0;
+    --sample: var(--fg);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: var(--darknavy);
+  --fg: var(--offwhite);
+  --card: #13263a;
+  --line: rgba(245, 243, 238, 0.14);
+  --muted: rgba(245, 243, 238, 0.70);
+  --link: #8fb0e0;
+  --sample: var(--fg);
+  color-scheme: dark;
+}
+
+/* ---------- theme toggle (40px, no border, 6px corners, denim icon, red hover) ---------- */
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: none;
+  padding: 0;
+  background: var(--bg);
+  border: none;
+  color: var(--link);
+  cursor: pointer;
+  border-radius: 6px;
+}
+.toggle:hover { color: var(--red); }
+.toggle:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.toggle svg { width: 1.4rem; height: 1.4rem; fill: currentColor; }
+/* Show the icon of the mode you would switch to. */
+.toggle .icon-sun { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .toggle .icon-sun { display: block; }
+  :root:not([data-theme="light"]) .toggle .icon-moon { display: none; }
+}
+:root[data-theme="dark"] .toggle .icon-sun { display: block; }
+:root[data-theme="dark"] .toggle .icon-moon { display: none; }
+
+/* ---------- "rv." badge: disc in the text colour, letters in the background colour ---------- */
+.site-logo {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--fg);
+  color: var(--bg);
+  font-family: "Dancing Script", cursive;
+  font-weight: 700;
+  font-size: 1.55rem;
+  line-height: 1;
+  text-decoration: none;
+  /* Centre the script ink (it sits low and left in its box) within the disc. */
+  padding: 0 0 6px 2.9px;
+}
+.site-logo:hover { text-decoration: none; }
+.site-logo::after { content: "."; color: var(--red); }

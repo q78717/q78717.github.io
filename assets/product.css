@@ -1,6 +1,7 @@
-/* MD Folio product pages. Tokens, header and theme toggle come from /assets/site.css. */
+/* MD Folio product pages. Tokens, theme toggle and badge come from /assets/theme.css; header from /assets/site.css. */
 .wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
 .hero { padding: 3.5rem 0 2rem; }
+.hero--flush { padding-bottom: 0; }
 .hero .kicker { font-size: 0.8rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--red); }
 .hero h1 { font-size: clamp(2.4rem, 7vw, 3.6rem); line-height: 1.08; margin: 0.4rem 0 0.8rem; }
 h1 .dot { color: var(--red); }

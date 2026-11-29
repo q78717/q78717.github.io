@@ -1,0 +1,94 @@
+/* Home page (index.html): font faces, hero, typeface and app cards. Tokens come from theme.css. */
+@font-face { font-family: "Rondel"; src: url("fonts/Rondel-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Rondel Ring"; src: url("fonts/RondelRing-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Rondel Coin"; src: url("fonts/RondelCoin-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Fjellrune"; src: url("fonts/Fjellrune-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Vektra"; src: url("fonts/Vektra-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Arclight"; font-weight: 300; src: url("fonts/Arclight-Light.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Arclight"; font-weight: 400; src: url("fonts/Arclight-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Arclight"; font-weight: 700; src: url("fonts/Arclight-Bold.woff2") format("woff2"); font-display: swap; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+.hero { padding: 4rem 0 2.5rem; text-align: center; }
+.banner {
+  font-family: "Dancing Script", cursive;
+  font-size: clamp(4rem, 16vw, 8rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--fg);
+}
+.banner::after { content: "."; color: var(--red); }
+.tagline {
+  margin-top: 1rem;
+  font-size: clamp(0.85rem, 2.6vw, 1rem);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+h2.section {
+  font-size: 0.8rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin: 1rem 0 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+h2.section::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 1.5rem; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--red);
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  min-width: 0;
+}
+.card h3 { font-size: 1.35rem; display: flex; align-items: baseline; gap: 0.6rem; flex-wrap: wrap; }
+.ver { font-size: 0.8rem; font-weight: 500; color: var(--muted); }
+.card h3 .dot { color: var(--red); margin-left: -0.6rem; }
+.sample { color: var(--sample); line-height: 1.15; overflow-wrap: anywhere; }
+.sample .big { font-size: clamp(2.5rem, 9vw, 4rem); }
+.sample .row { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; margin-top: 0.5rem; }
+.sample .mono { font-size: clamp(3rem, 10vw, 4.5rem); color: var(--red); }
+.sample .styles { font-size: clamp(2rem, 7vw, 2.75rem); }
+.rondel { font-family: "Rondel", sans-serif; }
+.ring { font-family: "Rondel Ring", sans-serif; }
+.coin { font-family: "Rondel Coin", sans-serif; }
+.fjell { font-family: "Fjellrune", sans-serif; }
+.vektra { font-family: "Vektra", sans-serif; }
+.arc { font-family: "Arclight", sans-serif; letter-spacing: 0.04em; }
+.arc-l { font-weight: 300; } .arc-b { font-weight: 700; }
+.card p { color: var(--muted); }
+.facts { list-style: none; display: grid; gap: 0.35rem; font-size: 0.92rem; color: var(--muted); }
+.facts li::before { content: "— "; color: var(--red); }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.88em; color: var(--fg); }
+.links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: auto; padding-top: 0.5rem; }
+.btn {
+  display: inline-block;
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--fg);
+  color: var(--fg);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.92rem;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.btn.primary { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+.btn:hover { border-color: var(--red); color: var(--red); }
+.btn.primary:hover { background: var(--red); border-color: var(--red); color: var(--offwhite); }
+footer {
+  margin: 4rem 0 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  justify-content: space-between;
+}
+footer a { color: var(--fg); text-underline-offset: 3px; }
+footer a:hover { color: var(--red); }
