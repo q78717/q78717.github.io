@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MD Folio for Chrome — Markdown viewer extension</title>
+  <meta name="description" content="A Chrome extension that renders local Markdown files and raw GitHub links as clean documents, with Mermaid, KaTeX, themes and export.">
+  <link rel="canonical" href="https://q78717.github.io/md-folio/chrome/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MD Folio">
+  <meta property="og:title" content="MD Folio for Chrome — Markdown viewer extension">
+  <meta property="og:description" content="A Chrome extension that renders local Markdown files and raw GitHub links as clean documents, with Mermaid, KaTeX, themes and export.">
+  <meta property="og:url" content="https://q78717.github.io/md-folio/chrome/">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230d1b2a'/%3E%3Ctext x='5' y='23' font-family='Helvetica,Arial,sans-serif' font-weight='700' font-size='17' fill='%23f5f3ee'%3EM%3C/text%3E%3Ccircle cx='25' cy='21' r='2.6' fill='%23d72638'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../assets/product.css">
+  <script src="../../assets/site.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="site-logo" href="../../" aria-label="rv — home">rv</a>
+      <nav class="site-nav" aria-label="MD Folio">
+        <a href="../">Overview</a>
+        <a href="../chrome/" aria-current="page">Chrome</a>
+        <a href="../mac/">Mac</a>
+        <a href="../ios/">iPhone & iPad</a>
+        <a href="../privacy.html">Privacy</a>
+        <a href="../support.html">Support</a>
+      </nav>
+      <span class="spacer"></span>
+      <button class="toggle" id="themeToggle" type="button" aria-label="Toggle light and dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-13a1 1 0 0 1-1-1V1a1 1 0 0 1 2 0v2a1 1 0 0 1-1 1zm0 19a1 1 0 0 1-1-1v-2a1 1 0 0 1 2 0v2a1 1 0 0 1-1 1zM4.93 6.34a1 1 0 0 1-.7-.29L2.81 4.63a1 1 0 0 1 1.42-1.42l1.41 1.42a1 1 0 0 1-.71 1.71zm14.14 14.14a1 1 0 0 1-.7-.29l-1.42-1.42a1 1 0 0 1 1.42-1.41l1.41 1.41a1 1 0 0 1-.71 1.71zM3 13H1a1 1 0 0 1 0-2h2a1 1 0 0 1 0 2zm20 0h-2a1 1 0 0 1 0-2h2a1 1 0 0 1 0 2zM3.52 20.48a1 1 0 0 1-.71-1.71l1.42-1.42a1 1 0 0 1 1.41 1.42l-1.41 1.41a1 1 0 0 1-.71.3zM17.66 6.34a1 1 0 0 1-.71-1.71l1.41-1.42a1 1 0 0 1 1.42 1.42l-1.42 1.42a1 1 0 0 1-.7.29z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="kicker">Chrome extension</span>
+      <h1>MD Folio for Chrome<span class="dot">.</span></h1>
+      <p class="lede">Open any .md file in Chrome, on your computer or on raw GitHub and Gist links, and read it as a formatted document instead of raw text.</p>
+      <div class="links"><span class="btn primary" aria-disabled="true">Coming soon to the Chrome Web Store</span><a class="btn" href="../">All MD Folio apps</a></div>
+    </section>
+
+    <div class="prose">
+      <h2>Features</h2>
+      <h3>Reading</h3>
+      <ul class="facts"><li>GitHub Flavored Markdown: tables, task lists, footnotes and alerts ([!NOTE], [!WARNING] …)</li><li>Syntax highlighting for 180+ languages, with one-click copy</li><li>Mermaid diagrams and KaTeX math</li><li>Table of contents that follows your scroll position</li><li>Reading styles: Classic, GitHub, Sepia and Typewriter, each in light, dark and auto</li></ul>
+      <h3>Tools</h3>
+      <ul class="facts"><li>Export to Word (.docx) or self-contained HTML, or print / save as PDF</li><li>Find in document, raw source view, reading progress and word count</li><li>Slideshow: every horizontal rule (---) starts a new slide</li><li>Auto-reload when a local file changes</li><li>Custom CSS and keyboard shortcuts (press ? in the viewer)</li></ul>
+
+      <h2>Requirements</h2>
+      <ul class="facts"><li>Chrome 120 or later on Windows, macOS, Linux or ChromeOS</li><li>For local files: turn on “Allow access to file URLs” for MD Folio in chrome://extensions</li></ul>
+
+      <h2>Privacy</h2>
+      <p>No accounts and no tracking; your documents stay on your device. See <a href="../privacy.html#chrome">what this app stores and sends</a>, and the <a href="../support.html#chrome">support page</a> for help.</p>
+    </div>
+
+    <footer class="site-footer">
+      <span>MD Folio · Markdown, beautifully rendered. No accounts, no tracking.</span>
+      <nav aria-label="Footer">
+        <a href="../privacy.html">Privacy</a>
+        <a href="../support.html">Support</a>
+        <a href="../../">More from rv</a>
+      </nav>
+    </footer>
+  </main>
+</body>
+</html>

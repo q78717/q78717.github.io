@@ -1,0 +1,79 @@
+/* MD Folio product pages. Tokens, header and theme toggle come from /assets/site.css. */
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+.hero { padding: 3.5rem 0 2rem; }
+.hero .kicker { font-size: 0.8rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--red); }
+.hero h1 { font-size: clamp(2.4rem, 7vw, 3.6rem); line-height: 1.08; margin: 0.4rem 0 0.8rem; }
+.hero h1 .dot { color: var(--red); }
+.hero .lede { font-size: clamp(1.05rem, 2.6vw, 1.25rem); color: var(--muted); max-width: 44rem; }
+.hero .links { margin-top: 1.5rem; }
+h2.section {
+  font-size: 0.8rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--red);
+  margin: 3rem 0 1.25rem; display: flex; align-items: center; gap: 0.75rem;
+}
+h2.section::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1.5rem; }
+.card {
+  background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--red);
+  padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem; min-width: 0;
+}
+.card h3 { font-size: 1.25rem; }
+.card .platform { font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+.card p, .prose p, .prose li { color: var(--muted); }
+.facts { list-style: none; display: grid; gap: 0.4rem; font-size: 0.95rem; color: var(--muted); }
+.facts li::before { content: "— "; color: var(--red); }
+.status { font-size: 0.85rem; color: var(--muted); }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.88em; color: var(--fg); }
+a { color: var(--link); text-underline-offset: 3px; }
+a:hover { color: var(--red); }
+.links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: auto; }
+.btn {
+  display: inline-block; padding: 0.55rem 1rem; border: 1px solid var(--fg); color: var(--fg);
+  background: transparent; text-decoration: none; font: inherit; font-weight: 600; font-size: 0.92rem;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.btn.primary { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+.btn:hover { border-color: var(--red); color: var(--red); }
+.btn.primary:hover { background: var(--red); border-color: var(--red); color: var(--offwhite); }
+.btn[aria-disabled="true"] { opacity: 0.6; cursor: default; pointer-events: none; }
+
+/* Illustration of a rendered Markdown document (not a screenshot). */
+.doc { border: 1px solid var(--line); background: var(--bg); padding: 1rem 1.1rem; font-size: 0.8rem; line-height: 1.45; }
+.doc .bar { display: flex; gap: 0.35rem; margin-bottom: 0.8rem; }
+.doc .bar i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
+.doc h4 { font-size: 1rem; margin-bottom: 0.35rem; }
+.doc .l { height: 0.5rem; background: var(--line); margin: 0.4rem 0; }
+.doc .l.s { width: 60%; } .doc .l.m { width: 82%; }
+.doc .code { background: var(--card); border-left: 3px solid var(--red); padding: 0.4rem 0.6rem; margin: 0.6rem 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.72rem; color: var(--fg); }
+.doc .diagram { display: flex; align-items: center; gap: 0.4rem; margin-top: 0.6rem; color: var(--muted); font-size: 0.72rem; }
+.doc .diagram span { border: 1px solid var(--line); padding: 0.15rem 0.45rem; color: var(--fg); }
+
+/* Feature comparison */
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); background: var(--card); }
+table.features { width: 100%; border-collapse: collapse; font-size: 0.92rem; min-width: 560px; }
+table.features th, table.features td { text-align: left; padding: 0.65rem 0.9rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.features thead th { font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+table.features td { color: var(--muted); }
+table.features td:first-child { color: var(--fg); font-weight: 500; }
+table.features tr:last-child td { border-bottom: none; }
+.yes { color: var(--fg); }
+.yes::before { content: "✓ "; color: var(--red); }
+.no { opacity: 0.55; }
+
+/* Long-form pages (privacy, support, platform detail) */
+.prose { max-width: 46rem; }
+.prose h2 { font-size: 1.25rem; margin: 2.2rem 0 0.6rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.prose h3 { font-size: 1.05rem; margin: 1.4rem 0 0.4rem; }
+.prose p, .prose ul { margin: 0.6rem 0; }
+.prose ul { padding-left: 1.2em; }
+.prose .meta { font-size: 0.95rem; }
+.callout { background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--red); padding: 1rem 1.1rem; margin: 1.5rem 0; color: var(--fg); }
+.toc { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin: 1rem 0 0; font-size: 0.92rem; }
+
+footer.site-footer {
+  margin: 4rem 0 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line);
+  font-size: 0.85rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; justify-content: space-between;
+}
+footer.site-footer nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
+footer.site-footer a { color: var(--fg); }
+footer.site-footer a:hover { color: var(--red); }

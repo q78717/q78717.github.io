@@ -1,113 +1,116 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MD Folio Privacy Policy</title>
-<meta name="description" content="MD Folio collects no personal data.">
-<style>
-  :root {
-    --bg: #f5f3ee; --fg: #0d1b2a; --muted: rgba(13,27,42,0.68); --rule: rgba(13,27,42,0.14); --card: #ffffff;
-    --primary: #3b5b8c; --accent: #d72638;
-    color-scheme: light;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #0d1b2a; --fg: #f5f3ee; --muted: rgba(245,243,238,0.70); --rule: rgba(245,243,238,0.14); --card: #13263a;
-      --primary: #8fb0e0; color-scheme: dark;
-    }
-  }
-  :root[data-theme="dark"] {
-    --bg: #0d1b2a; --fg: #f5f3ee; --muted: rgba(245,243,238,0.70); --rule: rgba(245,243,238,0.14); --card: #13263a;
-    --primary: #8fb0e0; color-scheme: dark;
-  }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; }
-  body {
-    background: var(--bg); color: var(--fg);
-    font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-    -webkit-text-size-adjust: 100%;
-  }
-  main { max-width: 720px; margin: 0 auto; padding: 72px 16px 64px; }
-  header .brand { font: 600 14px/1 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .08em; color: var(--primary); text-transform: uppercase; }
-  header .brand b { color: var(--accent); }
-  h1 { font-size: 2rem; line-height: 1.2; margin: .4em 0 .2em; }
-  h2 { font-size: 1.2rem; margin: 2em 0 .4em; padding-top: 1em; border-top: 1px solid var(--rule); }
-  p, li { color: var(--fg); }
-  .meta { color: var(--muted); font-size: .95rem; margin: 0 0 2em; }
-  a { color: var(--primary); text-underline-offset: 3px; }
-  a:hover { color: var(--accent); }
-  .callout { background: var(--card); border: 1px solid var(--rule); border-top: 3px solid var(--accent); border-radius: 0; padding: 14px 16px; margin: 1.5em 0; }
-  ul { padding-left: 1.2em; }
-  code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .9em; }
-  footer { margin-top: 3em; padding-top: 1.5em; border-top: 1px solid var(--rule); color: var(--muted); font-size: .9rem; }
-  #theme-toggle {
-    position: fixed; top: 12px; right: 12px; z-index: 10;
-    width: 40px; height: 40px; border-radius: 6px; cursor: pointer;
-    border: none; background: var(--bg); color: var(--primary);
-    display: grid; place-items: center; font-size: 18px;
-  }
-  #theme-toggle:hover { color: var(--accent); }
-  #theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MD Folio Privacy Policy</title>
+  <meta name="description" content="MD Folio collects no personal data. What each MD Folio app stores on your device and the requests it makes.">
+  <link rel="canonical" href="https://q78717.github.io/md-folio/privacy.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MD Folio">
+  <meta property="og:title" content="MD Folio Privacy Policy">
+  <meta property="og:description" content="MD Folio collects no personal data. What each MD Folio app stores on your device and the requests it makes.">
+  <meta property="og:url" content="https://q78717.github.io/md-folio/privacy.html">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230d1b2a'/%3E%3Ctext x='5' y='23' font-family='Helvetica,Arial,sans-serif' font-weight='700' font-size='17' fill='%23f5f3ee'%3EM%3C/text%3E%3Ccircle cx='25' cy='21' r='2.6' fill='%23d72638'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="assets/product.css">
+  <script src="../assets/site.js"></script>
 </head>
 <body>
-<button id="theme-toggle" type="button" aria-label="Toggle light or dark theme">◐</button>
-<main>
-<header><div class="brand"><b>#</b> MD Folio</div></header>
-<h1>Privacy Policy</h1>
-<p class="meta">Effective November 28, 2026 · Applies to the MD Folio Chrome extension 1.2 and later</p>
+  <header class="site-header">
+    <div class="inner">
+      <a class="site-logo" href="../" aria-label="rv — home">rv</a>
+      <nav class="site-nav" aria-label="MD Folio">
+        <a href="">Overview</a>
+        <a href="chrome/">Chrome</a>
+        <a href="mac/">Mac</a>
+        <a href="ios/">iPhone & iPad</a>
+        <a href="privacy.html" aria-current="page">Privacy</a>
+        <a href="support.html">Support</a>
+      </nav>
+      <span class="spacer"></span>
+      <button class="toggle" id="themeToggle" type="button" aria-label="Toggle light and dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-13a1 1 0 0 1-1-1V1a1 1 0 0 1 2 0v2a1 1 0 0 1-1 1zm0 19a1 1 0 0 1-1-1v-2a1 1 0 0 1 2 0v2a1 1 0 0 1-1 1zM4.93 6.34a1 1 0 0 1-.7-.29L2.81 4.63a1 1 0 0 1 1.42-1.42l1.41 1.42a1 1 0 0 1-.71 1.71zm14.14 14.14a1 1 0 0 1-.7-.29l-1.42-1.42a1 1 0 0 1 1.42-1.41l1.41 1.41a1 1 0 0 1-.71 1.71zM3 13H1a1 1 0 0 1 0-2h2a1 1 0 0 1 0 2zm20 0h-2a1 1 0 0 1 0-2h2a1 1 0 0 1 0 2zM3.52 20.48a1 1 0 0 1-.71-1.71l1.42-1.42a1 1 0 0 1 1.41 1.42l-1.41 1.41a1 1 0 0 1-.71.3zM17.66 6.34a1 1 0 0 1-.71-1.71l1.41-1.42a1 1 0 0 1 1.42 1.42l-1.42 1.42a1 1 0 0 1-.7.29z"/></svg>
+      </button>
+    </div>
+  </header>
 
-<div class="callout"><strong>Short version:</strong> MD Folio does not collect, sell, or share any personal or usage data. There are no analytics, telemetry, ads, or remote code. All rendering runs locally in your browser.</div>
+  <main class="wrap">
+    <div class="prose">
+      <section class="hero" style="padding-bottom:0">
+        <span class="kicker">MD Folio</span>
+        <h1>Privacy Policy<span class="dot">.</span></h1>
+        <p class="meta">Effective November 29, 2026 · Applies to MD Folio for Chrome 1.2 and later, Folio for Mac, and Folio for iPhone &amp; iPad 1.0 and later</p>
+      </section>
 
-<h2>Data we collect</h2>
-<p>None. The developer of MD Folio operates no servers and receives no information about you or how you use the extension.</p>
+      <div class="callout"><strong>Short version:</strong> none of the MD Folio apps collect, sell or share personal data. There are no accounts, analytics, ads or tracking, and the developer runs no servers. Your documents stay where they are.</div>
+      <nav class="toc" aria-label="On this page"><a href="#chrome">Chrome extension</a><a href="#mac">Mac</a><a href="#ios">iPhone &amp; iPad</a><a href="#common">Images and links</a><a href="#contact">Contact</a></nav>
 
-<h2>Data stored on your device</h2>
-<p>The extension uses <code>chrome.storage.local</code> to remember, on your device only:</p>
-<ul>
-  <li>your theme, reading style, text size, code-wrap and typography preferences;</li>
-  <li>custom CSS you enter in the popup;</li>
-  <li>the last 8 local (<code>file://</code>) Markdown files you opened, shown in the popup as "Recent files". You can clear this list at any time from the popup.</li>
-</ul>
-<p>This data never leaves your computer and is deleted when you uninstall the extension.</p>
-<p>When you export a document from a raw GitHub page, the rendered HTML is held briefly in <code>chrome.storage.session</code> (memory only) so an extension page can save the file (HTML or Word), and is deleted as soon as it is saved.</p>
+      <h2 id="chrome">MD Folio for Chrome</h2>
+      <p>The extension renders Markdown files in the browser. Everything runs locally; it makes no network requests of its own.</p>
+      <h3>Stored on your device</h3>
+      <p>In <code>chrome.storage.local</code>, on your device only: your theme, reading style, text size, code-wrap and typography preferences; custom CSS you enter in the popup; and the last 8 local (<code>file://</code>) Markdown files you opened, shown as “Recent files” (you can clear the list in the popup). This data is deleted when you remove the extension.</p>
+      <p>When you export from a raw GitHub page, the rendered HTML is held briefly in <code>chrome.storage.session</code> (memory only) so an extension page can save the file, and is deleted once it is saved.</p>
+      <h3>Permissions</h3>
+      <ul>
+        <li><strong>storage</strong>: save the preferences above.</li>
+        <li><strong>activeTab</strong>: when you click the MD Folio icon, read the current tab's address to tell you whether a Markdown file there needs file access or a reload. Nothing is stored or sent.</li>
+        <li><strong>scripting</strong>: load the extension's own bundled math, diagram and Word-export libraries into a Markdown tab only when the document needs them. Nothing is downloaded.</li>
+        <li><strong>Access to <code>file://</code> URLs</strong> (optional, turned on by you): render local Markdown files.</li>
+        <li><strong>raw.githubusercontent.com / gist.githubusercontent.com</strong>: render raw Markdown files viewed on GitHub.</li>
+      </ul>
+      <p>Custom CSS you enter can reference remote resources (for example <code>@import</code> or <code>url()</code>), which your browser then loads. When you export to Word, images the document already shows are read again to embed them in the file.</p>
 
-<h2>Network activity</h2>
-<p>MD Folio itself makes no network requests. A Markdown document you open may reference remote content, such as images hosted on the web; your browser loads that content exactly as it would for any web page. Custom CSS you enter can likewise reference remote resources (for example <code>@import</code> or <code>url()</code>).</p>
-<p>When you export to Word, images the document already shows are read again so they can be embedded in the file: local images from disk, web images from the same address the document points to. Nothing else is requested, and the file is created on your device.</p>
+      <h2 id="mac">Folio for Mac</h2>
+      <h3>Stored on your Mac</h3>
+      <p>Folio reads and writes the documents you open where they live. Its settings (theme, font size, window position, recent and pinned files and folders, and your GitHub token if you add one) are kept in Folio's settings file in your user Library on this Mac.</p>
+      <p>If you turn on settings sync, Folio writes a copy of that settings file, including the GitHub token if you added one, to a <code>Folio</code> folder in your iCloud Drive or Google Drive, so your own iCloud or Google account syncs it to your other computers. Folio does not contact those services itself.</p>
+      <h3>Network requests</h3>
+      <ul>
+        <li><strong>GitHub (optional)</strong>: if you sign in or add a token, Folio talks to <code>github.com</code> and <code>api.github.com</code> to list your repositories and read their files. It only reads; it never writes to GitHub. Signing out in Settings removes the token.</li>
+        <li><strong>Update check</strong>: Folio checks for a newer version by reading a version file from <code>raw.githubusercontent.com</code>. Nothing about you or your documents is sent.</li>
+      </ul>
+      <p>Requests to GitHub are subject to the <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>.</p>
 
-<h2>Permissions</h2>
-<ul>
-  <li><strong>storage</strong> — save the preferences listed above.</li>
-  <li><strong>activeTab</strong> — when you click the MD Folio icon, read the current tab's address to tell you whether a Markdown file there needs file access or a reload. Nothing is stored or sent.</li>
-  <li><strong>scripting</strong> — load the extension's own bundled math, diagram and Word-export libraries into a Markdown tab only when that document needs them. Nothing is downloaded; no other code can be loaded.</li>
-  <li><strong>Access to <code>file://</code> URLs</strong> (optional, enabled by you) — render local Markdown files.</li>
-  <li><strong>raw.githubusercontent.com / gist.githubusercontent.com</strong> — render raw Markdown files viewed on GitHub.</li>
-</ul>
+      <h2 id="ios">Folio for iPhone &amp; iPad</h2>
+      <h3>Stored on your device</h3>
+      <ul>
+        <li><strong>Documents</strong> you open are read directly from where they live (On My iPhone/iPad, iCloud Drive or another Files provider). Folio does not upload or copy them anywhere, except temporary copies it creates when you share or export.</li>
+        <li><strong>Recents and pins</strong>: file and folder names plus system bookmarks that let Folio reopen them, kept in the app's local preferences.</li>
+        <li><strong>Settings</strong> such as theme and font size, kept in local preferences.</li>
+        <li>This data is removed when you delete the app. It may be included in your own encrypted device backups.</li>
+      </ul>
+      <h3>GitHub (optional)</h3>
+      <ul>
+        <li>Sign-in uses GitHub's device authorization flow: you approve access on github.com, and Folio never sees your password.</li>
+        <li>The access token is stored in the iOS Keychain on this device only and is sent only to GitHub's API (<code>api.github.com</code>).</li>
+        <li>Folio uses it only to read your repository list and Markdown files. It never writes to GitHub.</li>
+        <li>Disconnecting in Settings → GitHub deletes the token and the repository list from the device. You can also revoke access under GitHub → Settings → Applications.</li>
+      </ul>
 
-<h2>Children</h2>
-<p>MD Folio does not knowingly collect information from anyone, including children under 13.</p>
+      <h2 id="common">Images and links inside documents</h2>
+      <p>If a document contains images hosted on the web, the app loads them from the server named in the document, as any Markdown viewer or browser would; that server can see your IP address. Links open in your browser.</p>
 
-<h2>Changes</h2>
-<p>If this policy changes, the updated version will be posted on this page with a new effective date.</p>
+      <h2>Children</h2>
+      <p>The MD Folio apps do not knowingly collect information from anyone, including children under 13.</p>
 
-<h2>Contact</h2>
-<p>Questions about privacy? See the <a href="support.html">Support page</a>.</p>
-<footer>MD Folio for Chrome · <a href="privacy.html">Privacy Policy</a> · <a href="support.html">Support</a></footer>
-</main>
-<script>
-(function () {
-  var root = document.documentElement, key = "theme";
-  try { var saved = localStorage.getItem(key); if (saved) root.setAttribute("data-theme", saved); } catch (e) {}
-  document.getElementById("theme-toggle").addEventListener("click", function () {
-    var current = root.getAttribute("data-theme") ||
-      (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-    var next = current === "dark" ? "light" : "dark";
-    root.setAttribute("data-theme", next);
-    try { localStorage.setItem(key, next); } catch (e) {}
-  });
-})();
-</script>
+      <h2>Changes</h2>
+      <p>If this policy changes, the updated version will be posted on this page with a new effective date.</p>
+
+      <h2 id="contact">Contact</h2>
+      <p>Questions about privacy? See the <a href="support.html">support page</a>.</p>
+    </div>
+
+    <footer class="site-footer">
+      <span>MD Folio · Markdown, beautifully rendered. No accounts, no tracking.</span>
+      <nav aria-label="Footer">
+        <a href="privacy.html">Privacy</a>
+        <a href="support.html">Support</a>
+        <a href="../">More from rv</a>
+      </nav>
+    </footer>
+  </main>
 </body>
 </html>
