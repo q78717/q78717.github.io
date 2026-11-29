@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bookmarks Grid Support</title>
+<meta name="description" content="Help for the Bookmarks Grid Chrome extension.">
+<style>
+  :root {
+    --bg: #f5f3ee; --fg: #0d1b2a; --muted: rgba(13,27,42,0.68); --rule: rgba(13,27,42,0.14); --card: #ffffff;
+    --primary: #3b5b8c; --accent: #d72638;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0d1b2a; --fg: #f5f3ee; --muted: rgba(245,243,238,0.70); --rule: rgba(245,243,238,0.14); --card: #13263a;
+      --primary: #8fb0e0; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0d1b2a; --fg: #f5f3ee; --muted: rgba(245,243,238,0.70); --rule: rgba(245,243,238,0.14); --card: #13263a;
+    --primary: #8fb0e0; color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--bg); color: var(--fg);
+    font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    -webkit-text-size-adjust: 100%;
+  }
+  main { max-width: 720px; margin: 0 auto; padding: 72px 16px 64px; }
+  header .brand { font: 600 14px/1 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .08em; color: var(--primary); text-transform: uppercase; }
+  header .brand b { color: var(--accent); }
+  h1 { font-size: 2rem; line-height: 1.2; margin: .4em 0 .2em; }
+  h2 { font-size: 1.2rem; margin: 2em 0 .4em; padding-top: 1em; border-top: 1px solid var(--rule); }
+  p, li { color: var(--fg); }
+  .meta { color: var(--muted); font-size: .95rem; margin: 0 0 2em; }
+  a { color: var(--primary); text-underline-offset: 3px; }
+  a:hover { color: var(--accent); }
+  .callout { background: var(--card); border: 1px solid var(--rule); border-top: 3px solid var(--accent); border-radius: 0; padding: 14px 16px; margin: 1.5em 0; }
+  ul { padding-left: 1.2em; }
+  code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .9em; }
+  footer { margin-top: 3em; padding-top: 1.5em; border-top: 1px solid var(--rule); color: var(--muted); font-size: .9rem; }
+  #theme-toggle {
+    position: fixed; top: 12px; right: 12px; z-index: 10;
+    width: 40px; height: 40px; border-radius: 6px; cursor: pointer;
+    border: none; background: var(--bg); color: var(--primary);
+    display: grid; place-items: center; font-size: 18px;
+  }
+  #theme-toggle:hover { color: var(--accent); }
+  #theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<button id="theme-toggle" type="button" aria-label="Toggle light or dark theme">◐</button>
+<main>
+<header><div class="brand"><b>#</b> Bookmarks Grid</div></header>
+<h1>Support</h1>
+<p class="meta">Help for the Bookmarks Grid Chrome extension</p>
+
+<h2>Contact</h2>
+<p>Report a problem or request a feature by email to the developer address shown on the extension's Chrome Web Store page. Please include your Chrome version, operating system, and Bookmarks Grid version (chrome://extensions).</p>
+
+<h2>Frequently asked questions</h2>
+
+<p><strong>Where do my bookmarks come from?</strong><br>
+They are your normal Chrome bookmarks. The grid opens on the Bookmarks Bar; anything you add or change also shows in Chrome's bookmark bar and Bookmark Manager.</p>
+
+<p><strong>How do I open a folder or go back?</strong><br>
+Click a folder card to open it. Use the breadcrumbs above the grid (Home › Folder) to go back.</p>
+
+<p><strong>How do I edit or delete a bookmark?</strong><br>
+Right-click a card and choose Edit or Delete. Deleting a folder deletes everything inside it, so you are asked to confirm first.</p>
+
+<p><strong>How do I reorder bookmarks?</strong><br>
+Drag a card onto another card's position. The A–Z button sorts the current folder alphabetically, folders first.</p>
+
+<p><strong>How do I add the page I'm on?</strong><br>
+Click the Bookmarks Grid button in the toolbar. The title and address are filled in; choose a folder and save. You can also click the + card on the new tab page.</p>
+
+<p><strong>Why do some cards show a letter instead of an icon?</strong><br>
+Icons come from Google's favicon service. When a site has no icon, or it can't be loaded, the card shows the bookmark's first letter.</p>
+
+<p><strong>How do I get Chrome's original new tab page back?</strong><br>
+Turn off or remove Bookmarks Grid in chrome://extensions.</p>
+<footer>Bookmarks Grid for Chrome · <a href="privacy.html">Privacy Policy</a> · <a href="support.html">Support</a></footer>
+</main>
+<script>
+(function () {
+  var root = document.documentElement, key = "theme";
+  try { var saved = localStorage.getItem(key); if (saved) root.setAttribute("data-theme", saved); } catch (e) {}
+  document.getElementById("theme-toggle").addEventListener("click", function () {
+    var current = root.getAttribute("data-theme") ||
+      (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    var next = current === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem(key, next); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>

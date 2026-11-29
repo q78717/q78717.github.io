@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bookmarks Grid Privacy Policy</title>
+<meta name="description" content="Bookmarks Grid collects no personal data.">
+<style>
+  :root {
+    --bg: #f5f3ee; --fg: #0d1b2a; --muted: rgba(13,27,42,0.68); --rule: rgba(13,27,42,0.14); --card: #ffffff;
+    --primary: #3b5b8c; --accent: #d72638;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0d1b2a; --fg: #f5f3ee; --muted: rgba(245,243,238,0.70); --rule: rgba(245,243,238,0.14); --card: #13263a;
+      --primary: #8fb0e0; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0d1b2a; --fg: #f5f3ee; --muted: rgba(245,243,238,0.70); --rule: rgba(245,243,238,0.14); --card: #13263a;
+    --primary: #8fb0e0; color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--bg); color: var(--fg);
+    font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    -webkit-text-size-adjust: 100%;
+  }
+  main { max-width: 720px; margin: 0 auto; padding: 72px 16px 64px; }
+  header .brand { font: 600 14px/1 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .08em; color: var(--primary); text-transform: uppercase; }
+  header .brand b { color: var(--accent); }
+  h1 { font-size: 2rem; line-height: 1.2; margin: .4em 0 .2em; }
+  h2 { font-size: 1.2rem; margin: 2em 0 .4em; padding-top: 1em; border-top: 1px solid var(--rule); }
+  p, li { color: var(--fg); }
+  .meta { color: var(--muted); font-size: .95rem; margin: 0 0 2em; }
+  a { color: var(--primary); text-underline-offset: 3px; }
+  a:hover { color: var(--accent); }
+  .callout { background: var(--card); border: 1px solid var(--rule); border-top: 3px solid var(--accent); border-radius: 0; padding: 14px 16px; margin: 1.5em 0; }
+  ul { padding-left: 1.2em; }
+  code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .9em; }
+  footer { margin-top: 3em; padding-top: 1.5em; border-top: 1px solid var(--rule); color: var(--muted); font-size: .9rem; }
+  #theme-toggle {
+    position: fixed; top: 12px; right: 12px; z-index: 10;
+    width: 40px; height: 40px; border-radius: 6px; cursor: pointer;
+    border: none; background: var(--bg); color: var(--primary);
+    display: grid; place-items: center; font-size: 18px;
+  }
+  #theme-toggle:hover { color: var(--accent); }
+  #theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<button id="theme-toggle" type="button" aria-label="Toggle light or dark theme">◐</button>
+<main>
+<header><div class="brand"><b>#</b> Bookmarks Grid</div></header>
+<h1>Privacy Policy</h1>
+<p class="meta">Effective November 29, 2026 · Applies to the Bookmarks Grid Chrome extension 1.0 and later</p>
+
+<div class="callout"><strong>Short version:</strong> Bookmarks Grid does not collect, sell, or share any personal or usage data. There are no accounts, analytics, ads, or remote code. Your bookmarks stay in Chrome.</div>
+
+<h2>Data we collect</h2>
+<p>None. The developer of Bookmarks Grid operates no servers and receives nothing from the extension.</p>
+
+<h2>Your bookmarks</h2>
+<p>The extension reads and changes your bookmarks only through Chrome's own bookmarks API, when you view the grid or add, edit, move, sort, or delete a bookmark or folder. It keeps no copy of them: they stay in Chrome, which syncs them through your Google account if you have turned on Chrome sync.</p>
+
+<h2>Network activity</h2>
+<p>To show each bookmark's icon, the new tab page loads the site's favicon from Google's favicon service (<code>www.google.com/s2/favicons</code>). That request includes the <strong>domain</strong> of the bookmark (for example <code>github.com</code>), not the full address or the page title. Google's handling of those requests is covered by the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>. If an icon can't be loaded, the card shows the bookmark's first letter instead.</p>
+<p>Opening a bookmark opens that page, like any link.</p>
+
+<h2>Permissions</h2>
+<ul>
+  <li><strong>bookmarks</strong> — read your bookmarks to draw the grid, and create, edit, move, sort, and delete them when you ask.</li>
+  <li><strong>activeTab</strong> — when you click the toolbar button, read the current tab's title and address to prefill the add-bookmark form. Nothing is stored or sent.</li>
+  <li><strong>New tab page</strong> — the extension replaces Chrome's new tab page with the grid.</li>
+</ul>
+
+<h2>Children</h2>
+<p>Bookmarks Grid does not knowingly collect information from anyone, including children under 13.</p>
+
+<h2>Changes</h2>
+<p>If this policy changes, the updated version will be posted on this page with a new effective date.</p>
+
+<h2>Contact</h2>
+<p>Questions about privacy? See the <a href="support.html">Support page</a>.</p>
+<footer>Bookmarks Grid for Chrome · <a href="privacy.html">Privacy Policy</a> · <a href="support.html">Support</a></footer>
+</main>
+<script>
+(function () {
+  var root = document.documentElement, key = "theme";
+  try { var saved = localStorage.getItem(key); if (saved) root.setAttribute("data-theme", saved); } catch (e) {}
+  document.getElementById("theme-toggle").addEventListener("click", function () {
+    var current = root.getAttribute("data-theme") ||
+      (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    var next = current === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem(key, next); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>
