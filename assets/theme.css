@@ -1,7 +1,11 @@
 /* rv shared theme: colour tokens (light/dark), theme toggle and "rv." badge.
- * Used by every q78717.github.io page and by other rv apps (e.g. q-web), so it
- * holds no page layout or resets. Pair with theme.js. Badge needs the
+ * Used by every q78717.github.io page and by other rv apps (e.g. q-web,
+ * q-research, q-notes). Pair with theme.js. Badge needs the
  * "Dancing Script" 700 web font loaded by the page.
+ *
+ * Sections: tokens · toggle · badge · documents (.rv-doc) · explorer
+ * (.rv-explorer, with explorer.js). Document and explorer rules apply only
+ * inside their own classes, so pages that don't use them are unaffected.
  *
  * Mode: follows prefers-color-scheme; a saved choice (localStorage "theme",
  * applied by theme.js as <html data-theme="light|dark">) overrides it.
@@ -92,3 +96,112 @@
 }
 .site-logo:hover { text-decoration: none; }
 .site-logo::after { content: "."; color: var(--red); }
+
+/* ---------- documents: .rv-doc (research papers, briefs, notes rendered from Markdown) ---------- */
+.rv-doc-page {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+.rv-doc { max-width: 860px; margin: 0 auto; padding: 4.5rem 1.5rem 5rem; }
+.rv-doc-bar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 10;
+  display: flex; align-items: center; gap: 0.75rem;
+  padding: 0.5rem 1rem; background: var(--bg); border-bottom: 1px solid var(--line);
+}
+.rv-doc-bar .rv-crumbs { flex: 1; min-width: 0; }
+.rv-crumbs {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.75rem;
+  color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.rv-meta { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.75rem; color: var(--muted); margin: 0 0 1.5rem; }
+.rv-doc a { color: var(--link); text-decoration: none; }
+.rv-doc a:hover { color: var(--red); }
+.rv-doc a:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.rv-doc h1 { font-size: 2.1rem; line-height: 1.15; margin: 0 0 0.75rem; }
+.rv-doc h2 { font-size: 1.35rem; margin: 2.25rem 0 0.6rem; padding-top: 0.6rem; border-top: 1px solid var(--line); }
+.rv-doc h3 { font-size: 1.1rem; margin: 1.5rem 0 0.5rem; }
+.rv-doc h4 { font-size: 1rem; margin: 1.25rem 0 0.4rem; }
+.rv-doc p, .rv-doc li { margin: 0 0 0.6rem; }
+.rv-doc ul, .rv-doc ol { padding-left: 1.4rem; margin: 0 0 0.75rem; }
+.rv-doc ul > li::marker { color: var(--red); }
+.rv-doc table { border-collapse: collapse; width: 100%; margin: 0.75rem 0 1.25rem; font-size: 0.88rem; display: block; overflow-x: auto; }
+.rv-doc th, .rv-doc td { border: 1px solid var(--line); padding: 0.4rem 0.5rem; text-align: left; vertical-align: top; }
+.rv-doc th { background: var(--card); }
+.rv-doc pre { background: var(--card); border: 1px solid var(--line); padding: 0.75rem; overflow-x: auto; font-size: 0.8rem; }
+.rv-doc code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85em; }
+.rv-doc blockquote { margin: 0 0 1rem; border-left: 3px solid var(--red); padding-left: 0.75rem; color: var(--muted); }
+.rv-doc hr { border: none; border-top: 1px solid var(--line); margin: 2rem 0; }
+.rv-doc img { max-width: 100%; }
+.rv-doc .rv-list { list-style: none; padding: 0; }
+.rv-doc .rv-list li { padding: 0.35rem 0; border-bottom: 1px solid var(--line); display: flex; gap: 0.75rem; justify-content: space-between; }
+.rv-tag { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.7rem; color: var(--muted); border: 1px solid var(--line); padding: 0 0.35rem; white-space: nowrap; }
+.rv-label { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--red); }
+
+/* ---------- explorer: .rv-explorer (file tree · contents · tabbed viewer), driven by explorer.js ---------- */
+.rv-explorer {
+  position: fixed; inset: 0; display: grid;
+  grid-template-columns: minmax(200px, 18%) minmax(180px, 16%) 1fr;
+  grid-template-rows: auto 1fr;
+  background: var(--bg); color: var(--fg);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 0.875rem;
+}
+.rv-ex-head {
+  grid-column: 1 / -1; display: flex; align-items: center; gap: 0.75rem;
+  padding: 0.45rem 0.75rem; border-bottom: 1px solid var(--line);
+}
+.rv-ex-head h1 { font-size: 1rem; margin: 0; font-weight: 800; letter-spacing: -0.02em; }
+.rv-ex-head h1 .dot { color: var(--red); }
+.rv-ex-head .rv-ex-sub { flex: 1; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.72rem; }
+.rv-ex-pane { min-height: 0; overflow: auto; border-right: 1px solid var(--line); }
+.rv-ex-pane h2 {
+  position: sticky; top: 0; z-index: 1; margin: 0; padding: 0.5rem 0.75rem; background: var(--bg);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.68rem; font-weight: 600;
+  letter-spacing: 0.15em; text-transform: uppercase; color: var(--red); border-bottom: 1px solid var(--line);
+}
+.rv-ex-tree ul, .rv-ex-toc ul { list-style: none; margin: 0; padding: 0; }
+.rv-ex-tree details > summary { cursor: pointer; padding: 0.3rem 0.75rem; color: var(--fg); font-weight: 600; list-style: none; }
+.rv-ex-tree details > summary::before { content: "▸ "; color: var(--muted); }
+.rv-ex-tree details[open] > summary::before { content: "▾ "; }
+.rv-ex-tree details details > summary { padding-left: 1.5rem; font-weight: 500; }
+.rv-ex-tree details details details > summary { padding-left: 2.25rem; }
+.rv-ex-file {
+  display: block; width: 100%; text-align: left; background: none; border: none; cursor: pointer;
+  padding: 0.25rem 0.75rem 0.25rem 2.25rem; color: var(--link); font: inherit; overflow-wrap: anywhere;
+}
+.rv-ex-tree details details details .rv-ex-file { padding-left: 3rem; }
+.rv-ex-file:hover { color: var(--red); background: color-mix(in srgb, var(--fg) 6%, transparent); }
+.rv-ex-file.is-active { color: var(--fg); font-weight: 600; box-shadow: inset 3px 0 0 var(--red); }
+.rv-ex-file small { display: block; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.66rem; }
+.rv-ex-toc a { display: block; padding: 0.2rem 0.75rem; color: var(--link); text-decoration: none; line-height: 1.35; }
+.rv-ex-toc a:hover { color: var(--red); }
+.rv-ex-toc .lvl-2 { padding-left: 1.25rem; }
+.rv-ex-toc .lvl-3 { padding-left: 1.75rem; font-size: 0.8rem; }
+.rv-ex-toc .lvl-4 { padding-left: 2.25rem; font-size: 0.78rem; color: var(--muted); }
+.rv-ex-empty { padding: 0.75rem; color: var(--muted); }
+.rv-ex-view { display: grid; grid-template-rows: auto 1fr; min-width: 0; min-height: 0; border-right: none; overflow: hidden; }
+.rv-ex-tabs { display: flex; overflow-x: auto; border-bottom: 1px solid var(--line); background: var(--bg); }
+.rv-ex-tab {
+  display: flex; align-items: center; gap: 0.35rem; max-width: 240px; flex: none;
+  padding: 0.4rem 0.6rem; border-right: 1px solid var(--line); cursor: pointer; color: var(--muted);
+  background: none; border-top: 2px solid transparent; font: inherit;
+}
+.rv-ex-tab.is-active { color: var(--fg); background: var(--card); border-top-color: var(--red); }
+.rv-ex-tab span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rv-ex-tab .x { border: none; background: none; color: var(--muted); cursor: pointer; padding: 0 0.15rem; font: inherit; }
+.rv-ex-tab .x:hover { color: var(--red); }
+.rv-ex-tab .pop { color: var(--muted); text-decoration: none; }
+.rv-ex-tab .pop:hover { color: var(--red); }
+.rv-ex-frames { position: relative; min-height: 0; }
+.rv-ex-frames iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: var(--bg); display: none; }
+.rv-ex-frames iframe.is-active { display: block; }
+.rv-ex-frames .rv-ex-empty { padding: 2rem; }
+.rv-explorer button:focus-visible, .rv-explorer a:focus-visible, .rv-explorer summary:focus-visible { outline: 2px solid var(--red); outline-offset: -2px; }
+@media (max-width: 800px) {
+  .rv-explorer { position: static; grid-template-columns: 1fr; grid-template-rows: auto auto auto 80vh; }
+  .rv-ex-pane { max-height: 40vh; border-right: none; border-bottom: 1px solid var(--line); }
+  .rv-ex-view { max-height: none; }
+}
