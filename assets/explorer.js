@@ -10,6 +10,7 @@
 // - Clicking a file opens it in a new tab in the right pane (or focuses its tab).
 // - Contents lists h1–h4 of the active tab (same-origin pages only); clicking scrolls to it.
 // - Open tabs are kept in the URL hash (#open=path|path&active=path), so views can be bookmarked.
+// - On screens up to 800px wide it is a plain file list: picking a file opens it as a page.
 (function () {
   "use strict";
   var cfg = window.RV_EXPLORER || { items: [] };
@@ -43,6 +44,10 @@
   var view = el("section", { class: "rv-ex-pane rv-ex-view" }, [tabs, frames]);
   root.append(head, tree, toc, view);
 
+  // Phones and small tablets (matches the theme.css breakpoint): no panes or tabs.
+  var narrowQ = window.matchMedia ? matchMedia("(max-width: 800px)") : null;
+  function narrow() { return !!(narrowQ && narrowQ.matches); }
+
   // ---------- file tree ----------
   var nodes = {};
   function branch(path) {
@@ -61,7 +66,10 @@
       document.createTextNode(it.label || it.path.split("/").pop()),
       it.meta ? el("small", { text: it.meta }) : null
     ]);
-    b.addEventListener("click", function () { open(it.path, true); });
+    b.addEventListener("click", function () {
+      if (narrow()) { location.href = it.path; return; }   // phones: open as a normal page
+      open(it.path, true);
+    });
     (it.group && it.group.length ? branch(it.group) : tree).appendChild(b);
     fileButtons[it.path] = b;
   });

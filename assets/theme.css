@@ -141,6 +141,25 @@
 .rv-tag { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.7rem; color: var(--muted); border: 1px solid var(--line); padding: 0 0.35rem; white-space: nowrap; }
 .rv-label { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--red); }
 
+/* Long words and URLs wrap instead of widening the page; media never overflows. */
+.rv-doc-page { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+.rv-doc p, .rv-doc li, .rv-doc blockquote, .rv-doc td, .rv-doc th, .rv-doc h1, .rv-doc h2, .rv-doc h3 { overflow-wrap: break-word; }
+.rv-doc img, .rv-doc svg, .rv-doc video, .rv-doc iframe { max-width: 100%; height: auto; }
+.rv-doc table { -webkit-overflow-scrolling: touch; }
+.rv-doc .rv-list li { flex-wrap: wrap; }
+
+/* Phones: tighter margins, smaller headings, compact tables. */
+@media (max-width: 700px) {
+  .rv-doc { padding: 3.75rem 1rem 3rem; }
+  .rv-doc h1 { font-size: 1.6rem; }
+  .rv-doc h2 { font-size: 1.2rem; margin-top: 1.75rem; }
+  .rv-doc h3 { font-size: 1.05rem; }
+  .rv-doc table { font-size: 0.8rem; }
+  .rv-doc th, .rv-doc td { padding: 0.35rem 0.4rem; }
+  .rv-doc pre { font-size: 0.75rem; }
+  .rv-doc-bar { padding: 0.35rem 0.75rem; gap: 0.5rem; }
+}
+
 /* ---------- explorer: .rv-explorer (file tree · contents · tabbed viewer), driven by explorer.js ---------- */
 .rv-explorer {
   position: fixed; inset: 0; display: grid;
@@ -200,8 +219,15 @@
 .rv-ex-frames iframe.is-active { display: block; }
 .rv-ex-frames .rv-ex-empty { padding: 2rem; }
 .rv-explorer button:focus-visible, .rv-explorer a:focus-visible, .rv-explorer summary:focus-visible { outline: 2px solid var(--red); outline-offset: -2px; }
+/* Phones and small tablets: the explorer becomes a plain file list; picking a
+   file opens it as a normal page (explorer.js), since side-by-side panes and
+   tabs don't fit. */
 @media (max-width: 800px) {
-  .rv-explorer { position: static; grid-template-columns: 1fr; grid-template-rows: auto auto auto 80vh; }
-  .rv-ex-pane { max-height: 40vh; border-right: none; border-bottom: 1px solid var(--line); }
-  .rv-ex-view { max-height: none; }
+  .rv-explorer { position: static; display: block; min-height: 100vh; }
+  .rv-ex-toc, .rv-ex-view { display: none; }
+  .rv-ex-pane { border-right: none; overflow: visible; }
+  .rv-ex-head { position: sticky; top: 0; z-index: 2; background: var(--bg); }
+  .rv-ex-tree details > summary { padding-top: 0.55rem; padding-bottom: 0.55rem; }
+  .rv-ex-file { padding-top: 0.5rem; padding-bottom: 0.5rem; }
 }
+
