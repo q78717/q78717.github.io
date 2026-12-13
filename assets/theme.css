@@ -3,7 +3,7 @@
  * q-research, q-notes). Pair with theme.js. Badge needs the
  * "Dancing Script" 700 web font loaded by the page.
  *
- * Sections: tokens · toggle · badge · documents (.rv-doc) · explorer
+ * Sections: tokens · toggle · badge · documents (.rv-doc) · cards (.rv-cards, inside .rv-doc) · explorer
  * (.rv-explorer, with explorer.js) · picture guides (.rv-guide). Document and explorer rules apply only
  * inside their own classes, so pages that don't use them are unaffected.
  *
@@ -158,6 +158,26 @@
   .rv-doc th, .rv-doc td { padding: 0.35rem 0.4rem; }
   .rv-doc pre { font-size: 0.75rem; }
   .rv-doc-bar { padding: 0.35rem 0.75rem; gap: 0.5rem; }
+}
+
+/* ---------- cards: .rv-cards (quick-reference decks, e.g. gym routines; one "## " section per card) ----------
+   Desktop: a grid of cards. Phones: each card fills one screen and scrolling snaps card to card. */
+.rv-doc:has(> .rv-cards) { max-width: 1280px; }
+.rv-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1rem; margin-top: 1rem; }
+.rv-card { background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--red); padding: 0.9rem 1rem; line-height: 1.4; scroll-margin-top: 3rem; }
+.rv-doc .rv-card h2 { font-size: 1.15rem; margin: 0 0 0.2rem; padding: 0; border: 0; }
+.rv-doc .rv-card h2 + p { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin: 0 0 0.6rem; }
+.rv-doc .rv-card h3 { font-size: 0.95rem; margin: 0.7rem 0 0.3rem; }
+.rv-doc .rv-card p, .rv-doc .rv-card li { margin: 0 0 0.3rem; font-size: 0.92rem; }
+.rv-doc .rv-card ul, .rv-doc .rv-card ol { margin: 0 0 0.4rem; padding-left: 1.2rem; }
+.rv-doc .rv-card table { margin: 0.4rem 0 0.6rem; font-size: 0.85rem; display: table; }
+.rv-doc .rv-card th, .rv-doc .rv-card td { padding: 0.28rem 0.45rem; }
+.rv-doc .rv-card th { background: var(--bg); }
+@media (max-width: 700px) {
+  html:has(.rv-cards) { scroll-snap-type: y proximity; }
+  .rv-doc:has(> .rv-cards) { padding-top: 3.25rem; }
+  .rv-cards { display: block; }
+  .rv-card { min-height: calc(100svh - 3.5rem); box-sizing: border-box; margin: 0 0 0.75rem; scroll-snap-align: start; }
 }
 
 /* ---------- explorer: .rv-explorer (file tree · contents · tabbed viewer), driven by explorer.js ---------- */
