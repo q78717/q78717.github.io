@@ -43,5 +43,20 @@
     if (media.addEventListener) media.addEventListener("change", onOs); else if (media.addListener) media.addListener(onOs);
   }
 
+  // Tabs (.rv-tabs in theme.css): open the tab whose panel holds the URL's #target
+  // (a panel id like #details or any heading inside it), on load and on hash changes.
+  function openTabForHash() {
+    var id = decodeURIComponent((location.hash || "").slice(1));
+    var el = id && document.getElementById(id);
+    var panel = el && el.closest ? el.closest(".rv-tab-panel") : null;
+    if (!panel) return;
+    var tabs = panel.parentNode, panels = tabs.querySelectorAll(":scope > .rv-tab-panel");
+    var radios = tabs.querySelectorAll(":scope > input[type=radio]");
+    for (var i = 0; i < panels.length; i++) if (panels[i] === panel && radios[i]) radios[i].checked = true;
+    if (el !== panel) el.scrollIntoView();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", openTabForHash); else openTabForHash();
+  window.addEventListener("hashchange", openTabForHash);
+
   window.rvTheme = { effective: effective, set: set };
 })();
