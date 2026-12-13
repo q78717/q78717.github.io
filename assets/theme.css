@@ -4,7 +4,7 @@
  * "Dancing Script" 700 web font loaded by the page.
  *
  * Sections: tokens · toggle · badge · documents (.rv-doc) · explorer
- * (.rv-explorer, with explorer.js). Document and explorer rules apply only
+ * (.rv-explorer, with explorer.js) · picture guides (.rv-guide). Document and explorer rules apply only
  * inside their own classes, so pages that don't use them are unaffected.
  *
  * Mode: follows prefers-color-scheme; a saved choice (localStorage "theme",
@@ -231,3 +231,81 @@
   .rv-ex-file { padding-top: 0.5rem; padding-bottom: 0.5rem; }
 }
 
+/* ---------- picture guides: .rv-guide (illustrated reference pages, e.g. movie guides) ---------- */
+.rv-guide { max-width: 1180px; margin: 0 auto; padding: 4rem 1.25rem 5rem; }
+.rv-guide a { color: var(--link); text-decoration: none; }
+.rv-guide a:hover { color: var(--red); }
+.rv-guide a:focus-visible, .rv-guide button:focus-visible, .rv-guide summary:focus-visible, .rv-guide input:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.rv-guide h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.05; margin: 0.4rem 0 0.75rem; }
+.rv-guide h2 { font-size: 1.5rem; margin: 3rem 0 0.25rem; padding-top: 0.75rem; border-top: 1px solid var(--line); }
+.rv-guide h3 { font-size: 1.05rem; margin: 1.75rem 0 0.75rem; }
+.rv-guide h4 { font-size: 1.05rem; margin: 0; line-height: 1.25; }
+.rv-guide p { margin: 0 0 0.7rem; }
+.rv-guide .rv-sub { color: var(--muted); margin: 0 0 1rem; max-width: 70ch; }
+.rv-guide-hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 2rem; align-items: center; }
+.rv-guide-hero .rv-lede { font-size: 1.1rem; color: var(--muted); max-width: 56ch; }
+.rv-guide-stats { display: flex; flex-wrap: wrap; gap: 1.5rem; margin: 1.25rem 0 0; padding: 0; list-style: none; }
+.rv-guide-stats b { display: block; font-size: 1.6rem; line-height: 1; }
+.rv-guide-stats span { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.72rem; color: var(--muted); }
+/* Pictures: image + credit line. Crops with object-fit; the credit names author and licence. */
+.rv-pic { margin: 0; background: var(--card); border: 1px solid var(--line); }
+.rv-pic img { display: block; width: 100%; height: 100%; object-fit: cover; background: var(--line); }
+.rv-pic .rv-frame { aspect-ratio: 16 / 9; overflow: hidden; }
+.rv-pic.is-tall .rv-frame { aspect-ratio: 4 / 5; }
+.rv-pic figcaption { padding: 0.5rem 0.65rem; font-size: 0.8rem; color: var(--muted); line-height: 1.4; }
+.rv-pic figcaption .rv-credit { display: block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.68rem; margin-top: 0.2rem; }
+/* Buttons: primary = text-colour fill; secondary = outline. Square corners; red on hover. */
+.rv-btn { font: inherit; font-size: 0.88rem; cursor: pointer; padding: 0.45rem 0.9rem; border: 1px solid var(--fg); background: var(--fg); color: var(--bg); border-radius: 0; }
+.rv-btn:hover { background: var(--red); border-color: var(--red); color: var(--offwhite); }
+.rv-btn.is-ghost { background: transparent; color: var(--fg); }
+.rv-btn.is-ghost:hover { background: transparent; border-color: var(--red); color: var(--red); }
+.rv-btn[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+/* Film picker: era rows of compact buttons. */
+.rv-guide-eras { display: grid; gap: 0.75rem; margin: 1rem 0 0; }
+.rv-guide-era { display: grid; grid-template-columns: 11rem 1fr; gap: 0.75rem; align-items: start; }
+.rv-guide-era > span { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); padding-top: 0.5rem; }
+.rv-guide-era > div { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.rv-guide-chip { font: inherit; font-size: 0.85rem; cursor: pointer; padding: 0.35rem 0.6rem; background: var(--card); color: var(--fg); border: 1px solid var(--line); border-radius: 0; display: inline-flex; gap: 0.4rem; align-items: baseline; }
+.rv-guide-chip em { font-style: normal; font-size: 0.75rem; color: var(--muted); }
+.rv-guide-chip:hover { border-color: var(--red); }
+.rv-guide-chip[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.rv-guide-chip[aria-pressed="true"] em { color: var(--bg); }
+/* Cards. */
+.rv-guide-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
+.rv-guide-grid.is-wide { grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); }
+.rv-guide-card { background: var(--card); border: 1px solid var(--line); display: flex; flex-direction: column; min-width: 0; }
+.rv-guide-card.is-hit { border-top: 3px solid var(--red); }
+.rv-guide-card .rv-pic { border: none; border-bottom: 1px solid var(--line); }
+.rv-guide-card .rv-body { padding: 0.8rem 0.9rem 0.9rem; display: flex; flex-direction: column; gap: 0.4rem; flex: 1; }
+.rv-guide-card .rv-top { display: flex; justify-content: space-between; gap: 0.5rem; align-items: baseline; }
+.rv-guide-card .rv-meta2 { font-size: 0.8rem; color: var(--muted); }
+.rv-guide-card .rv-desc { font-size: 0.9rem; margin: 0; }
+.rv-guide-card .rv-films { display: flex; flex-wrap: wrap; gap: 0.25rem; margin-top: auto; padding-top: 0.35rem; }
+.rv-guide-card .rv-films span { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.66rem; color: var(--muted); border: 1px solid var(--line); padding: 0 0.3rem; }
+.rv-guide-card .rv-films span.is-hit { color: var(--fg); border-color: var(--fg); }
+.rv-guide-card.is-person { flex-direction: row; }
+.rv-guide-card.is-person .rv-pic { width: 34%; flex: none; border-bottom: none; border-right: 1px solid var(--line); }
+.rv-guide-card.is-person .rv-pic .rv-frame { aspect-ratio: auto; height: 100%; min-height: 9rem; }
+.rv-guide-card.is-person .rv-pic figcaption { display: none; }
+.rv-guide-card .rv-photo-note { font-size: 0.72rem; color: var(--muted); }
+/* Film story panel. */
+.rv-guide-film { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 1.5rem; background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--red); padding: 1.25rem; margin: 1.25rem 0; }
+.rv-guide-film .rv-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.72rem; color: var(--muted); }
+.rv-guide-beats { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0.5rem; margin: 1rem 0 0; }
+.rv-guide-beats div { border-left: 2px solid var(--line); padding: 0.1rem 0 0.1rem 0.6rem; }
+.rv-guide-beats dt { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.rv-guide-beats dd { margin: 0.15rem 0 0; font-size: 0.85rem; }
+.rv-guide details summary { cursor: pointer; color: var(--link); font-size: 0.88rem; }
+.rv-guide details summary:hover { color: var(--red); }
+/* Toolbar: section tabs + search. */
+.rv-guide-bar { position: sticky; top: 3.1rem; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); padding: 0.6rem 0; display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.rv-guide-bar input { font: inherit; font-size: 0.9rem; padding: 0.4rem 0.6rem; border: 1px solid var(--line); background: var(--card); color: var(--fg); border-radius: 0; min-width: 12rem; flex: 1; max-width: 20rem; margin-left: auto; }
+.rv-guide-status { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.75rem; color: var(--muted); margin: 0.75rem 0 0; }
+.rv-guide-credits { font-size: 0.82rem; color: var(--muted); columns: 2 22rem; column-gap: 2rem; padding-left: 1.1rem; }
+.rv-guide-credits li { break-inside: avoid; margin: 0 0 0.4rem; }
+.rv-guide-credits li::marker { color: var(--red); }
+@media (max-width: 800px) {
+  .rv-guide-hero, .rv-guide-film { grid-template-columns: 1fr; }
+  .rv-guide-era { grid-template-columns: 1fr; gap: 0.3rem; }
+  .rv-guide-bar { top: 3.1rem; }
+}
