@@ -9,7 +9,9 @@
 //   };
 // - An item with about: true (a folder's About page) is shown as an (i) link on its folder's name.
 // - Clicking a file opens it in a new tab in the right pane (or focuses its tab).
-// - Contents lists h1–h4 of the active tab (same-origin pages only); clicking scrolls to it.
+// - Contents lists h1–h4 of the active tab, grouped by in-page tab (.rv-tabs). It reads them live from
+//   same-origin pages, else from the item's optional toc: [{id, text, level, group?}] (pages opened from
+//   disk or another origin). Clicking goes to #id, so theme.js in the page opens the right tab.
 // - Open tabs are kept in the URL hash (#open=path|path&active=path), so views can be bookmarked.
 // - On screens up to 800px wide it is a plain file list: picking a file opens it as a page.
 (function () {
@@ -119,7 +121,7 @@
       tab.addEventListener("click", function (e) { if (e.target !== x && e.target !== pop) activate(t); });
       tab.addEventListener("keydown", function (e) { if (e.key === "Enter") activate(t); });
       x.addEventListener("click", function () { close(t); });
-      frame.addEventListener("load", function () { t.toc = readToc(frame); if (active === t) renderToc(t); });
+      frame.addEventListener("load", function () { t.toc = readToc(frame, path); if (active === t) renderToc(t); });
       tabs.appendChild(tab);
       frames.appendChild(frame);
       open_.push(t);
@@ -158,29 +160,45 @@
   }
 
   // ---------- contents ----------
-  function readToc(frame) {
+  function tabGroup(h) {
+    var panel = h.closest ? h.closest(".rv-tab-panel") : null;
+    if (!panel) return null;
+    var tabs = panel.parentNode, panels = tabs.querySelectorAll(":scope > .rv-tab-panel"), labels = tabs.querySelectorAll(":scope > label");
+    for (var i = 0; i < panels.length; i++) if (panels[i] === panel && labels[i]) return labels[i].textContent.trim();
+    return null;
+  }
+  function itemToc(path) {
+    for (var i = 0; i < cfg.items.length; i++) if (cfg.items[i].path === path) return cfg.items[i].toc || null;
+    return null;
+  }
+  function readToc(frame, path) {
     try {
       var doc = frame.contentDocument;
-      if (!doc) return null;
+      if (!doc || !doc.body) return itemToc(path);
       var hs = doc.querySelectorAll("h1, h2, h3, h4");
       return Array.prototype.map.call(hs, function (h, i) {
         if (!h.id) h.id = "rv-h-" + i;
-        return { id: h.id, text: h.textContent.trim(), level: +h.tagName[1] };
+        return { id: h.id, text: h.textContent.trim(), level: +h.tagName[1], group: tabGroup(h) };
       }).filter(function (h) { return h.text; });
-    } catch (e) { return null; }   // cross-origin page
+    } catch (e) { return itemToc(path); }   // page opened from disk or another origin
+  }
+  function goTo(t, id) {
+    try {
+      var w = t.frame.contentWindow, el = t.frame.contentDocument.getElementById(id);
+      if (w.location.hash === "#" + id && el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      else w.location.hash = id;                       // theme.js in the page opens the tab holding #id
+    } catch (err) { t.frame.src = t.path.split("#")[0] + "#" + encodeURIComponent(id); }
   }
   function renderToc(t) {
     tocList.textContent = "";
     if (!t) { tocList.appendChild(el("p", { class: "rv-ex-empty", text: "Open a file to see its headings." })); return; }
-    if (t.toc === null) t.toc = readToc(t.frame);
+    if (t.toc === null) t.toc = readToc(t.frame, t.path);
     if (!t.toc || !t.toc.length) { tocList.appendChild(el("p", { class: "rv-ex-empty", text: "No headings in this file." })); return; }
-    var ul = el("ul");
+    var ul = el("ul"), group = null;
     t.toc.forEach(function (h) {
+      if ((h.group || null) !== group) { group = h.group || null; if (group) ul.appendChild(el("li", { class: "grp", text: group })); }
       var a = el("a", { href: "#", class: "lvl-" + h.level, text: h.text });
-      a.addEventListener("click", function (e) {
-        e.preventDefault();
-        try { var n = t.frame.contentDocument.getElementById(h.id); if (n) n.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (err) {}
-      });
+      a.addEventListener("click", function (e) { e.preventDefault(); goTo(t, h.id); });
       ul.appendChild(el("li", {}, [a]));
     });
     tocList.appendChild(ul);
