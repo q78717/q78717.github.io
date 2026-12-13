@@ -7,6 +7,7 @@
 //     items: [{ path: "topics/family/ap-vs-ib/ap-vs-ib-paper-draft.html",
 //               group: ["family", "ap-vs-ib"], label: "AP vs IB (paper)", meta: "2026-12-05" }, …]
 //   };
+// - An item with about: true (a folder's About page) is shown as an (i) link on its folder's name.
 // - Clicking a file opens it in a new tab in the right pane (or focuses its tab).
 // - Contents lists h1–h4 of the active tab (same-origin pages only); clicking scrolls to it.
 // - Open tabs are kept in the URL hash (#open=path|path&active=path), so views can be bookmarked.
@@ -61,7 +62,26 @@
     return d;
   }
   var fileButtons = {};
+  var INFO_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/>' +
+    '<path d="M12 10.5v6.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="7.2" r="1.35" fill="currentColor"/></svg>';
   cfg.items.forEach(function (it) {
+    // About pages ({about: true}) become an (i) link on their folder's name instead of a row of their own.
+    if (it.about && it.group && it.group.length) {
+      var a = el("a", { class: "rv-ex-about", href: it.path, title: it.label || "About", "aria-label": it.label || "About" });
+      a.innerHTML = INFO_SVG;
+      a.addEventListener("click", function (e) {
+        e.preventDefault(); e.stopPropagation();          // don't toggle the folder
+        if (narrow()) { location.href = it.path; return; }
+        open(it.path, true);
+      });
+      // Keep the (i) on the same line as the name's last part, so long names wrap before it, not between.
+      var sum = branch(it.group).querySelector("summary"), name = sum.textContent;
+      var cut = Math.max(name.lastIndexOf("-"), name.lastIndexOf(" ")) + 1;
+      sum.textContent = name.slice(0, cut);
+      sum.appendChild(el("span", { class: "rv-ex-keep", text: name.slice(cut) }, [a]));
+      fileButtons[it.path] = a;
+      return;
+    }
     var b = el("button", { class: "rv-ex-file", type: "button", title: it.path }, [
       document.createTextNode(it.label || it.path.split("/").pop()),
       it.meta ? el("small", { text: it.meta }) : null
@@ -118,7 +138,7 @@
     });
     Object.keys(fileButtons).forEach(function (p) { fileButtons[p].classList.toggle("is-active", p === t.path); });
     var b = fileButtons[t.path];
-    if (b) { for (var d = b.parentElement; d && d.tagName === "DETAILS"; d = d.parentElement) d.open = true; }
+    if (b) { for (var d = b.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true; }
     empty.style.display = "none";
     renderToc(t);
     save();

@@ -214,6 +214,10 @@
 .rv-ex-tree details details details .rv-ex-file { padding-left: 3rem; }
 .rv-ex-file:hover { color: var(--red); background: color-mix(in srgb, var(--fg) 6%, transparent); }
 .rv-ex-file.is-active { color: var(--fg); font-weight: 600; box-shadow: inset 3px 0 0 var(--red); }
+.rv-ex-about { display: inline-flex; width: 0.95rem; height: 0.95rem; margin-left: 0.35rem; vertical-align: -0.12em; color: var(--link); }
+.rv-ex-about svg { width: 100%; height: 100%; }
+.rv-ex-keep { white-space: nowrap; }
+.rv-ex-about:hover, .rv-ex-about.is-active { color: var(--red); }
 .rv-ex-file small { display: block; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.66rem; }
 .rv-ex-toc a { display: block; padding: 0.2rem 0.75rem; color: var(--link); text-decoration: none; line-height: 1.35; }
 .rv-ex-toc a:hover { color: var(--red); }
@@ -249,6 +253,7 @@
   .rv-ex-head { position: sticky; top: 0; z-index: 2; background: var(--bg); }
   .rv-ex-tree details > summary { padding-top: 0.55rem; padding-bottom: 0.55rem; }
   .rv-ex-file { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+  .rv-ex-about { width: 1.15rem; height: 1.15rem; margin-left: 0.5rem; padding: 0.2rem; box-sizing: content-box; vertical-align: -0.35em; }
 }
 
 /* ---------- picture guides: .rv-guide (illustrated reference pages, e.g. movie guides) ---------- */
