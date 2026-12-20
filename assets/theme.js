@@ -1,6 +1,7 @@
 // rv shared theme switcher (pairs with theme.css). Load in <head>, not deferred,
 // so a saved theme applies before first paint.
 //
+// - Default: light, whatever the device uses.
 // - Saved choice: localStorage "theme" = "light" | "dark" -> <html data-theme>.
 //   Saved only on an explicit toggle click, never on load.
 // - Toggle: any element with id="themeToggle" or [data-theme-toggle]
@@ -9,13 +10,12 @@
 // - API: window.rvTheme.effective() -> "light" | "dark"; .set(theme)
 (function () {
   var root = document.documentElement;
-  var media = window.matchMedia ? matchMedia("(prefers-color-scheme: dark)") : null;
 
   function saved() {
     try { var t = localStorage.getItem("theme"); return t === "light" || t === "dark" ? t : null; } catch (e) { return null; }
   }
   function effective() {
-    return root.getAttribute("data-theme") || (media && media.matches ? "dark" : "light");
+    return root.getAttribute("data-theme") || "light";
   }
   function emit() {
     var ev;
@@ -37,11 +37,6 @@
     if (!el) return;
     set(effective() === "dark" ? "light" : "dark");
   });
-  // Following the OS: re-announce when it flips.
-  if (media) {
-    var onOs = function () { if (!root.getAttribute("data-theme")) emit(); };
-    if (media.addEventListener) media.addEventListener("change", onOs); else if (media.addListener) media.addListener(onOs);
-  }
 
   // Tabs (.rv-tabs in theme.css): open the tab whose panel holds the URL's #target
   // (a panel id like #details or any heading inside it), on load and on hash changes.

@@ -7,7 +7,7 @@
  * (.rv-explorer, with explorer.js) · picture guides (.rv-guide). Document and explorer rules apply only
  * inside their own classes, so pages that don't use them are unaffected.
  *
- * Mode: follows prefers-color-scheme; a saved choice (localStorage "theme",
+ * Mode: light by default, whatever the device uses; a saved choice (localStorage "theme",
  * applied by theme.js as <html data-theme="light|dark">) overrides it.
  */
 :root {
@@ -24,18 +24,6 @@
   --link: var(--denim);
   --sample: var(--fg);
   color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: var(--darknavy);
-    --fg: var(--offwhite);
-    --card: #13263a;
-    --line: rgba(245, 243, 238, 0.14);
-    --muted: rgba(245, 243, 238, 0.70);
-    --link: #8fb0e0;
-    --sample: var(--fg);
-    color-scheme: dark;
-  }
 }
 :root[data-theme="dark"] {
   --bg: var(--darknavy);
@@ -68,10 +56,6 @@
 .toggle svg { width: 1.4rem; height: 1.4rem; fill: currentColor; }
 /* Show the icon of the mode you would switch to. */
 .toggle .icon-sun { display: none; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .toggle .icon-sun { display: block; }
-  :root:not([data-theme="light"]) .toggle .icon-moon { display: none; }
-}
 :root[data-theme="dark"] .toggle .icon-sun { display: block; }
 :root[data-theme="dark"] .toggle .icon-moon { display: none; }
 
