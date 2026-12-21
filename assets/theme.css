@@ -4,7 +4,8 @@
  * "Dancing Script" 700 web font loaded by the page.
  *
  * Sections: tokens · toggle · badge · documents (.rv-doc) · cards (.rv-cards, inside .rv-doc) · tabs (.rv-tabs, inside .rv-doc) · explorer
- * (.rv-explorer, with explorer.js) · picture guides (.rv-guide). Document and explorer rules apply only
+ * (.rv-explorer, with explorer.js) · picture guides (.rv-guide) · brand look
+ * (.rv-brand, .rv-hand, .rv-sketch, with sketch.js). Document and explorer rules apply only
  * inside their own classes, so pages that don't use them are unaffected.
  *
  * Mode: light by default, whatever the device uses; a saved choice (localStorage "theme",
@@ -347,3 +348,20 @@
   .rv-guide-era { grid-template-columns: 1fr; gap: 0.3rem; }
   .rv-guide-bar { top: 3.1rem; }
 }
+
+/* ---------- brand look (opt-in): .rv-brand, .rv-hand, .rv-sketch — as on rvonai.com ----------
+   .rv-brand   on a container (or <body>): its h1–h3 use the hand-drawn Virgil font.
+   .rv-hand    on one element: a date, button, tab or short label in Virgil. Never paragraphs.
+   .rv-sketch  a panel; with sketch.js it gets a hand-drawn frame, without it a plain 1px border.
+   Simple look: <html data-look="simple"> (saved and toggled by sketch.js) turns all three plain.
+   Virgil by Ellinor Rapp, SIL OFL 1.1 (fonts/OFL-Virgil.txt); fetched only by pages that use it. */
+@font-face { font-family: "Virgil"; src: url("fonts/Virgil-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+:root { --rv-hand: "Virgil", "Segoe Print", "Bradley Hand", cursive; --rv-hand-weight: 400; }
+:root[data-look="simple"] { --rv-hand: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; --rv-hand-weight: 650; }
+.rv-brand :is(h1, h2, h3), .rv-hand { font-family: var(--rv-hand); font-weight: var(--rv-hand-weight); }
+.rv-sketch { position: relative; isolation: isolate; box-sizing: border-box; padding: 1.5rem; background: var(--card); border: 1px solid var(--line); }
+.rv-sketch > :is(h1, h2, h3):first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.rv-sketch > .rv-frame { position: absolute; z-index: -1; inset: -1px; width: calc(100% + 2px); height: calc(100% + 2px); max-width: none; overflow: visible; pointer-events: none; }
+:root:not([data-look="simple"]) .rv-sketch.is-sketched { background: none; border-color: transparent; }
+:root[data-look="simple"] .rv-sketch > .rv-frame { display: none; }
+@media (max-width: 760px) { .rv-sketch { padding: 1.1rem; } }

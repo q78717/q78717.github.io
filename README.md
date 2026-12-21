@@ -12,6 +12,7 @@ GitHub Pages hub for `q78717`, showcasing open-source display typefaces (**Ronde
 - `assets/`: All styling lives here; pages carry no inline styles.
   - `theme.css` + `theme.js`: the shared rv theme and the one common stylesheet for all rv projects: colour tokens (light/dark), theme toggle, `rv.` badge, document pages (`.rv-doc`) and the three-pane explorer (`.rv-explorer`). Other rv apps (q-web, q-research, q-notes) link them straight from `https://q78717.github.io/assets/`. Enhance these files rather than copying styles into other repos; keep them backward compatible.
   - `explorer.js`: the explorer (file tree · contents · tabbed viewer), fed by `window.RV_EXPLORER`. Used by the q-research and q-notes index pages.
+  - Brand look (opt-in, as on rvonai.com): put `.rv-brand` on a container for Virgil headings, `.rv-hand` on a date, button or label, and `.rv-sketch` on a panel for a hand-drawn frame. Frames need `<script src="https://q78717.github.io/assets/sketch.js"></script>` in the `<head>`; it loads `rough.js` itself and only when a page has a `.rv-sketch`. A `[data-look-toggle]` button switches between Hand-Drawn and Simple. Call `rvSketch.refresh()` after adding panels.
   - `site.css` / `site.js`: site layout (reset, fixed header, nav, specimen frames) and specimen theme sync.
   - `home.css`, `product.css`, `coming-soon.css`: page-specific styles.
   - `fonts/`: self-hosted `.woff2` webfonts and OFL texts.
