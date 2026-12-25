@@ -2,6 +2,18 @@
 
 GitHub Pages hub for `q78717`, showcasing open-source display typefaces (**Rondel**, **Fjellrune**, **Vektra**, **Arclight**) and the app product pages (**MD Folio**, **Bookmarks Grid**).
 
+## Goals
+- One public home for the typefaces and apps: specimens, product pages, privacy policies and support.
+- Host the shared rv theme (`assets/theme.css`, `theme.js`, `explorer.js`) that every rv site uses.
+
+## Features
+- Typeface specimen pages: Rondel, Fjellrune, Vektra, Arclight.
+- Product, privacy and support pages: MD Folio, Bookmarks Grid, Timers; privacy and support for Goals and FDK.
+- The shared theme: light/dark tokens, theme toggle, `rv.` badge, document pages, explorer, opt-in brand look.
+
+## Status
+Live on GitHub Pages (2026-12-20). Open items: `todos.md`, section "q78717.github.io".
+
 ## Structure
 
 - `index.html`: Main typeface showcase hub.
