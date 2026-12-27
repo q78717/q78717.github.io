@@ -19,7 +19,8 @@ Live on GitHub Pages (2026-12-20). Open items: `todos.md`, section "q78717.githu
 - `index.html`: Main typeface showcase hub.
 - `arclight.html`, `fjellrune.html`, `rondel.html`, `vektra.html`: Individual typeface specimen/landing pages.
 - `md-folio/`, `bookmarks-grid/`, `timers/`: App product, privacy and support pages.
-- `goals/`, `fdk/`: Privacy and support pages (no product page yet).
+- `goals/`: Product page (`index.html`), privacy and support pages.
+- `fdk/`: Privacy and support pages (not listed on the home page).
 - `coming-soon.html`: Previous placeholder page.
 - `assets/`: All styling lives here; pages carry no inline styles.
   - `theme.css` + `theme.js`: the shared rv theme and the one common stylesheet for all rv projects: colour tokens (light/dark), theme toggle, `rv.` badge, document pages (`.rv-doc`) and the three-pane explorer (`.rv-explorer`). Other rv apps (q-web, q-research, q-notes) link them straight from `https://q78717.github.io/assets/`. Enhance these files rather than copying styles into other repos; keep them backward compatible.
