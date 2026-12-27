@@ -13,6 +13,8 @@
 //   same-origin pages, else from the item's optional toc: [{id, text, level, group?}] (pages opened from
 //   disk or another origin). Clicking goes to #id, so theme.js in the page opens the right tab.
 // - Open tabs are kept in the URL hash (#open=path|path&active=path), so views can be bookmarked.
+// - Files and Contents can be collapsed to a thin rail (button in each pane heading); the choice is kept
+//   in localStorage ("rv-explorer-panes") and only saved on click.
 // - On screens up to 800px wide it is a plain file list: picking a file opens it as a page.
 (function () {
   "use strict";
@@ -39,13 +41,46 @@
   title.appendChild(document.createTextNode(cfg.title || "Files"));
   title.appendChild(el("span", { class: "dot", text: "." }));
   var head = el("header", { class: "rv-ex-head" }, [title, el("span", { class: "rv-ex-sub", text: cfg.subtitle || (cfg.items.length + " files") }), toggle]);
-  var tree = el("nav", { class: "rv-ex-pane rv-ex-tree", "aria-label": "Files" }, [el("h2", { text: "Files" })]);
+  var tree = el("nav", { class: "rv-ex-pane rv-ex-tree", id: "rvExTree", "aria-label": "Files" }, [paneHead("tree", "Files", "rvExTree")]);
   var tocList = el("div");
-  var toc = el("nav", { class: "rv-ex-pane rv-ex-toc", "aria-label": "Contents" }, [el("h2", { text: "Contents" }), tocList]);
+  var toc = el("nav", { class: "rv-ex-pane rv-ex-toc", id: "rvExToc", "aria-label": "Contents" }, [paneHead("toc", "Contents", "rvExToc"), tocList]);
   var tabs = el("div", { class: "rv-ex-tabs", role: "tablist" });
   var frames = el("div", { class: "rv-ex-frames" });
   var view = el("section", { class: "rv-ex-pane rv-ex-view" }, [tabs, frames]);
   root.append(head, tree, toc, view);
+
+  // ---------- collapsible panes ----------
+  // Pane heading = name + a button that folds the pane to a thin rail (class is-<key>-collapsed on the root).
+  function paneHead(key, name, id) {
+    var b = el("button", { class: "rv-ex-collapse", type: "button", "aria-controls": id, "data-pane": key });
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    b.addEventListener("click", function () {
+      setCollapsed(key, !root.classList.contains("is-" + key + "-collapsed"));
+      savePanes();
+    });
+    return el("h2", {}, [el("span", { text: name }), b]);
+  }
+  function setCollapsed(key, on) {
+    root.classList.toggle("is-" + key + "-collapsed", on);
+    var b = root.querySelector('.rv-ex-collapse[data-pane="' + key + '"]');
+    if (!b) return;
+    var name = key === "tree" ? "Files" : "Contents";
+    b.setAttribute("aria-expanded", on ? "false" : "true");
+    b.setAttribute("aria-label", (on ? "Show " : "Hide ") + name);
+    b.title = (on ? "Show " : "Hide ") + name;
+  }
+  var PANES_KEY = "rv-explorer-panes";
+  function savePanes() {
+    try {
+      localStorage.setItem(PANES_KEY, JSON.stringify({
+        tree: root.classList.contains("is-tree-collapsed"), toc: root.classList.contains("is-toc-collapsed")
+      }));
+    } catch (e) { /* storage blocked: the choice just isn't kept */ }
+  }
+  var panes = {};
+  try { panes = JSON.parse(localStorage.getItem(PANES_KEY) || "{}") || {}; } catch (e) { panes = {}; }
+  setCollapsed("tree", !!panes.tree);
+  setCollapsed("toc", !!panes.toc);
 
   // Phones and small tablets (matches the theme.css breakpoint): no panes or tabs.
   var narrowQ = window.matchMedia ? matchMedia("(max-width: 800px)") : null;

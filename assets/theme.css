@@ -196,7 +196,8 @@
 /* ---------- explorer: .rv-explorer (file tree · contents · tabbed viewer), driven by explorer.js ---------- */
 .rv-explorer {
   position: fixed; inset: 0; display: grid;
-  grid-template-columns: minmax(200px, 18%) minmax(180px, 16%) 1fr;
+  /* Hosts set --rv-ex-tree-w / --rv-ex-toc-w; --rv-ex-*-col is the collapsed rail (set below). */
+  grid-template-columns: var(--rv-ex-tree-col, var(--rv-ex-tree-w, minmax(200px, 18%))) var(--rv-ex-toc-col, var(--rv-ex-toc-w, minmax(180px, 16%))) 1fr;
   grid-template-rows: auto 1fr;
   background: var(--bg); color: var(--fg);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 0.875rem;
@@ -213,6 +214,28 @@
   position: sticky; top: 0; z-index: 1; margin: 0; padding: 0.5rem 0.75rem; background: var(--bg);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.68rem; font-weight: 600;
   letter-spacing: 0.15em; text-transform: uppercase; color: var(--red); border-bottom: 1px solid var(--line);
+}
+.rv-ex-pane h2 { display: flex; align-items: center; justify-content: space-between; gap: 0.25rem; }
+.rv-ex-collapse {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 1.4rem; height: 1.4rem; margin: -0.3rem -0.4rem -0.3rem 0; padding: 0;
+  border: none; border-radius: 4px; background: none; color: var(--muted); cursor: pointer;
+}
+.rv-ex-collapse svg { width: 0.9rem; height: 0.9rem; transition: transform 0.15s; }
+.rv-ex-collapse:hover { color: var(--red); }
+/* Collapsed pane: a thin rail with the (flipped) button and the pane name written vertically. */
+@media (min-width: 801px) {
+  .rv-explorer.is-tree-collapsed { --rv-ex-tree-col: 28px; }
+  .rv-explorer.is-toc-collapsed { --rv-ex-toc-col: 28px; }
+  .is-tree-collapsed .rv-ex-tree, .is-toc-collapsed .rv-ex-toc { overflow: hidden; }
+  .is-tree-collapsed .rv-ex-tree > :not(h2), .is-toc-collapsed .rv-ex-toc > :not(h2) { display: none; }
+  .is-tree-collapsed .rv-ex-tree h2, .is-toc-collapsed .rv-ex-toc h2 {
+    flex-direction: column-reverse; justify-content: flex-end; gap: 0.6rem;
+    height: 100%; padding: 0.5rem 0; border-bottom: none; box-sizing: border-box;
+  }
+  .is-tree-collapsed .rv-ex-tree h2 span, .is-toc-collapsed .rv-ex-toc h2 span { writing-mode: vertical-rl; }
+  .is-tree-collapsed .rv-ex-tree .rv-ex-collapse, .is-toc-collapsed .rv-ex-toc .rv-ex-collapse { margin: 0; }
+  .is-tree-collapsed .rv-ex-tree .rv-ex-collapse svg, .is-toc-collapsed .rv-ex-toc .rv-ex-collapse svg { transform: rotate(180deg); }
 }
 .rv-ex-tree ul, .rv-ex-toc ul { list-style: none; margin: 0; padding: 0; }
 .rv-ex-tree details > summary { cursor: pointer; padding: 0.3rem 0.75rem; color: var(--fg); font-weight: 600; list-style: none; }
@@ -263,6 +286,7 @@
 @media (max-width: 800px) {
   .rv-explorer { position: static; display: block; min-height: 100vh; }
   .rv-ex-toc, .rv-ex-view { display: none; }
+  .rv-ex-collapse { display: none; }
   .rv-ex-pane { border-right: none; overflow: visible; }
   .rv-ex-head { position: sticky; top: 0; z-index: 2; background: var(--bg); }
   .rv-ex-tree details > summary { padding-top: 0.55rem; padding-bottom: 0.55rem; }
