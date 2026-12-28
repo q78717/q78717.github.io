@@ -38,7 +38,7 @@
     };
   }
 
-  // Drawings from the AI Odyssey page (q-drafts ai-progression/source/doodles.js).
+  // Drawings from the AI Odyssey page (wip-research ai-progression/source/doodles.js).
   var DOODLES = {
     book: function (g) {
       g.p("M120 48 C96 30 58 30 34 42 L34 136 C58 124 96 124 120 142 Z", g.S);

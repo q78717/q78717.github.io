@@ -1,6 +1,6 @@
 /* rv shared theme: colour tokens (light/dark), theme toggle and "rv." badge.
  * Used by every q78717.github.io page and by other rv apps (e.g. q-web,
- * q-drafts, q-notes). Pair with theme.js. Badge needs the
+ * wip-research, q-notes). Pair with theme.js. Badge needs the
  * "Dancing Script" 700 web font loaded by the page.
  *
  * Sections: tokens · toggle · badge · documents (.rv-doc) · cards (.rv-cards, inside .rv-doc) · tabs (.rv-tabs, inside .rv-doc) · explorer
