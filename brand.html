@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>rv Brand Reference</title>
+  <meta name="description" content="The rv brand elements in one place: colors, type, logo, buttons, panels, tabs, doodles and voice.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/theme.css">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/product.css">
+  <link rel="stylesheet" href="assets/brand.css">
+  <script src="assets/theme.js"></script>
+  <script src="assets/sketch.js"></script>
+  <script src="assets/brand.js" defer></script>
+</head>
+<body class="rv-brand">
+  <header class="site-header">
+    <div class="inner">
+      <a class="site-logo" href="./" aria-label="rv — home">rv</a>
+      <nav class="site-nav" aria-label="Brand">
+        <a href="#colors">Colors</a>
+        <a href="#type">Type</a>
+        <a href="#parts">Parts</a>
+        <a href="#doodles">Doodles</a>
+        <a href="#voice">Voice</a>
+      </nav>
+      <span class="spacer"></span>
+      <button class="br-look rv-hand" type="button" data-look-toggle aria-label="Switch between hand-drawn and simple look"><span class="br-look-hand">Simple</span><span class="br-look-simple">Hand-Drawn</span></button>
+      <button class="toggle" id="themeToggle" type="button" aria-label="Toggle light and dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-13a1 1 0 0 1-1-1V1a1 1 0 0 1 2 0v2a1 1 0 0 1-1 1zm0 19a1 1 0 0 1-1-1v-2a1 1 0 0 1 2 0v2a1 1 0 0 1-1 1zM4.93 6.34a1 1 0 0 1-.7-.29L2.81 4.63a1 1 0 0 1 1.42-1.42l1.41 1.42a1 1 0 0 1-.71 1.71zm14.14 14.14a1 1 0 0 1-.7-.29l-1.42-1.42a1 1 0 0 1 1.42-1.41l1.41 1.41a1 1 0 0 1-.71 1.71zM3 13H1a1 1 0 0 1 0-2h2a1 1 0 0 1 0 2zm20 0h-2a1 1 0 0 1 0-2h2a1 1 0 0 1 0 2zM3.52 20.48a1 1 0 0 1-.71-1.71l1.42-1.42a1 1 0 0 1 1.41 1.42l-1.41 1.41a1 1 0 0 1-.71.3zM17.66 6.34a1 1 0 0 1-.71-1.71l1.41-1.42a1 1 0 0 1 1.42 1.42l-1.42 1.42a1 1 0 0 1-.7.29z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="kicker">Reference · 2026-12-27</span>
+      <h1>Brand Reference<span class="dot">.</span></h1>
+      <p class="lede">Every piece of the rv look in one page. When in doubt, match <a href="https://rvonai.com">rvonai.com</a>.</p>
+      <p class="br-note">Hand-drawn and friendly, on a calm layout with generous space. Navy ink on offwhite, denim fills, a little red.</p>
+    </section>
+
+    <!-- Colors -->
+    <h2 class="section rv-hand" id="colors">Colors</h2>
+    <div class="br-swatches">
+      <figure class="br-swatch"><span class="br-chip br-chip--navy"></span><figcaption><b>Dark Navy</b><code>#0d1b2a</code><span>Text · dark background</span></figcaption></figure>
+      <figure class="br-swatch"><span class="br-chip br-chip--offwhite"></span><figcaption><b>Offwhite</b><code>#f5f3ee</code><span>Background · dark text</span></figcaption></figure>
+      <figure class="br-swatch"><span class="br-chip br-chip--denim"></span><figcaption><b>Denim</b><code>#3b5b8c</code><span>Links, icons, fills</span></figcaption></figure>
+      <figure class="br-swatch"><span class="br-chip br-chip--red"></span><figcaption><b>Red</b><code>#d72638</code><span>Accent only, ≤ ~5% of a page</span></figcaption></figure>
+    </div>
+    <div class="table-wrap br-table">
+      <table class="features">
+        <thead><tr><th>Token</th><th>Light</th><th>Dark</th><th>Live</th></tr></thead>
+        <tbody>
+          <tr><td>Background</td><td><code>#f5f3ee</code></td><td><code>#0d1b2a</code></td><td><span class="br-dot br-dot--bg"></span></td></tr>
+          <tr><td>Card / Panel</td><td><code>#ffffff</code></td><td><code>#13263a</code></td><td><span class="br-dot br-dot--card"></span></td></tr>
+          <tr><td>Text</td><td><code>#0d1b2a</code></td><td><code>#f5f3ee</code></td><td><span class="br-dot br-dot--fg"></span></td></tr>
+          <tr><td>Muted Text</td><td><code>rgba(13,27,42,0.68)</code></td><td><code>rgba(245,243,238,0.70)</code></td><td><span class="br-dot br-dot--muted"></span></td></tr>
+          <tr><td>Lines / Borders</td><td><code>rgba(13,27,42,0.14)</code></td><td><code>rgba(245,243,238,0.14)</code></td><td><span class="br-dot br-dot--line"></span></td></tr>
+          <tr><td>Denim (Links, Icons)</td><td><code>#3b5b8c</code></td><td><code>#8fb0e0</code></td><td><span class="br-dot br-dot--link"></span></td></tr>
+          <tr><td>Red (Accent)</td><td><code>#d72638</code></td><td><code>#d72638</code></td><td><span class="br-dot br-dot--red"></span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="status">Light is the default, whatever the device uses. The moon button switches to dark and remembers it (<code>localStorage.theme</code>). Charts: denim first, then text colour; red only for one highlight.</p>
+
+    <!-- Type -->
+    <h2 class="section rv-hand" id="type">Typography</h2>
+    <div class="grid">
+      <article class="rv-sketch br-type">
+        <span class="br-cap">Virgil · Headings, Dates, Buttons, Labels</span>
+        <p class="br-display rv-hand">Field Guide</p>
+        <h3>A Heading in Virgil</h3>
+        <p class="rv-hand br-date">2026-12-27</p>
+        <p class="br-muted"><code>"Virgil", "Segoe Print", "Bradley Hand", cursive</code>, weight 400. Never for paragraphs.</p>
+      </article>
+      <article class="rv-sketch br-type">
+        <span class="br-cap">System Sans · Body, Tables, Long Reading</span>
+        <p class="br-display br-sans">Field Guide</p>
+        <p>Body text is set in the system sans at 1rem with 1.6 line height. Short sentences, plain words, room to breathe.</p>
+        <p class="br-mono">ui-monospace · const look = "hand";</p>
+      </article>
+    </div>
+
+    <!-- Parts -->
+    <h2 class="section rv-hand" id="parts">Logo</h2>
+    <div class="br-logos">
+      <div class="br-logo-tile"><a class="site-logo" href="./" aria-label="rv — home">rv</a><span class="br-cap">40px, in the header</span></div>
+      <div class="br-logo-tile"><span class="site-logo br-logo-big" aria-hidden="true">rv</span><span class="br-cap">Large</span></div>
+      <div class="br-logo-tile br-logo-tile--invert"><span class="site-logo br-logo-big" aria-hidden="true">rv</span><span class="br-cap">On the other mode</span></div>
+    </div>
+    <p class="status">Cursive "rv." in Dancing Script Bold, offwhite on a navy disc, red dot. The disc takes the text colour, so it flips in dark mode.</p>
+
+    <h2 class="section rv-hand">Buttons</h2>
+    <div class="br-row">
+      <a class="btn primary rv-hand br-btn" href="#parts">Primary</a>
+      <a class="btn rv-hand br-btn" href="#parts">Secondary</a>
+      <span class="btn rv-hand br-btn" aria-disabled="true">Disabled</span>
+    </div>
+    <p class="status">Square corners. Primary: text-colour fill, hover red. Secondary: outline, hover red outline and text. Touch targets at least 44px.</p>
+
+    <h2 class="section rv-hand">Panels</h2>
+    <div class="grid">
+      <article class="rv-sketch">
+        <h3>Sketched Frame</h3>
+        <p class="br-muted">Main panels get a Rough.js frame: <code>.rv-sketch</code> with <code>sketch.js</code>.</p>
+      </article>
+      <article class="br-plain">
+        <h3>Plain Card</h3>
+        <p class="br-muted">Card colour, 1px line border. Used in the simple look.</p>
+      </article>
+      <article class="card">
+        <h3>Red Top Edge</h3>
+        <p>Optional 3px red top edge. One focal accent per card.</p>
+      </article>
+    </div>
+
+    <h2 class="section rv-hand">Lists, Tabs and Dividers</h2>
+    <div class="grid">
+      <div>
+        <span class="br-cap">List</span>
+        <ul class="br-dash">
+          <li>Red en-dash markers</li>
+          <li>Plain, short items</li>
+          <li>Thin dividers between sections</li>
+        </ul>
+        <hr class="br-rule">
+        <span class="br-cap">Tags and Labels</span>
+        <p class="br-row"><span class="rv-label">Section Label</span> <span class="rv-tag">draft</span> <span class="rv-tag">2026-12-27</span></p>
+      </div>
+      <div>
+        <span class="br-cap">Tabs</span>
+        <div class="rv-tabs br-tabs">
+          <input type="radio" name="br-t" id="br-t1" checked><label for="br-t1" class="rv-hand">Brief</label>
+          <input type="radio" name="br-t" id="br-t2"><label for="br-t2" class="rv-hand">Details</label>
+          <section class="rv-tab-panel"><p>The active tab has a red edge. On phones, app tabs move to the bottom.</p></section>
+          <section class="rv-tab-panel"><p>Content up to 1040px wide. Works at 390px with no sideways scroll.</p></section>
+        </div>
+      </div>
+    </div>
+
+    <!-- Doodles -->
+    <h2 class="section rv-hand" id="doodles">Doodles</h2>
+    <div class="br-doodles">
+      <figure class="rv-sketch br-doodle"><svg viewBox="0 0 240 180" data-doodle="book" role="img" aria-label="Open book doodle"></svg><figcaption class="rv-hand">Book</figcaption></figure>
+      <figure class="rv-sketch br-doodle"><svg viewBox="0 0 240 180" data-doodle="rocket" role="img" aria-label="Rocket doodle"></svg><figcaption class="rv-hand">Rocket</figcaption></figure>
+      <figure class="rv-sketch br-doodle"><svg viewBox="0 0 240 180" data-doodle="lantern" role="img" aria-label="Lantern doodle"></svg><figcaption class="rv-hand">Lantern</figcaption></figure>
+      <figure class="rv-sketch br-doodle"><svg viewBox="0 0 240 180" data-doodle="magnifier" role="img" aria-label="Magnifier doodle"></svg><figcaption class="rv-hand">Magnifier</figcaption></figure>
+    </div>
+    <p class="status">Simple Rough.js drawings: navy outline, denim hachure, card-colour solid fill. No stock photos, gradients, shadows or emoji as art.</p>
+
+    <h2 class="section rv-hand">Simple Variant</h2>
+    <div class="rv-sketch">
+      <p>Where hand-drawn does not fit, use <code>&lt;html data-look="simple"&gt;</code>: system sans headings at weight 650, 1px borders, no sketched frames, flat doodles. Try the <b>Simple</b> button in the header.</p>
+    </div>
+
+    <!-- Voice -->
+    <h2 class="section rv-hand" id="voice">Voice</h2>
+    <div class="table-wrap">
+      <table class="features">
+        <thead><tr><th>Do</th><th>Don't</th></tr></thead>
+        <tbody>
+          <tr><td>Plain, short sentences.</td><td>We're thrilled to unveil a robust, best-in-class solution.</td></tr>
+          <tr><td>Dates as 2026-12-27.</td><td>Dec 27th, 2026</td></tr>
+          <tr><td>Numbers with commas: 12,500.</td><td>12500</td></tr>
+          <tr><td>Title Case for Headings.</td><td>title case for headings</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <footer class="site-footer">
+      <span>© 2026 rv · Brand reference</span>
+      <nav aria-label="Footer">
+        <a href="https://rvonai.com">rvonai.com</a>
+        <a href="./">More from rv</a>
+      </nav>
+    </footer>
+  </main>
+</body>
+</html>

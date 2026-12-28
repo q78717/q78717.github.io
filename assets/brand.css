@@ -1,0 +1,88 @@
+/* Brand reference page (brand.html). Layout only: colours come from theme.css tokens,
+   header from site.css, buttons, cards and tables from product.css. */
+
+/* Look toggle: shows the look you would switch to. */
+.br-look {
+  min-height: 2.75rem; padding: 0 0.75rem; background: var(--bg); color: var(--link);
+  border: 1px solid var(--line); cursor: pointer; font-size: 0.95rem;
+}
+.br-look:hover { color: var(--red); border-color: var(--red); }
+.br-look-simple { display: none; }
+:root[data-look="simple"] .br-look-simple { display: inline; }
+:root[data-look="simple"] .br-look-hand { display: none; }
+.site-header .br-look + .toggle { margin-left: -1rem; }
+
+.rv-brand h2.section { font-size: 1.05rem; letter-spacing: 0.08em; text-transform: none; }
+.br-note, .br-muted { color: var(--muted); }
+.br-note { margin-top: 0.75rem; max-width: 44rem; }
+.br-cap {
+  display: block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.72rem;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.6rem;
+}
+.br-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+.wrap .status { margin-top: 1rem; }
+.wrap p, .wrap li { line-height: 1.6; }
+
+/* Colours */
+.br-swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 1rem; }
+.br-swatch { background: var(--card); border: 1px solid var(--line); }
+.br-chip { display: block; height: 88px; border-bottom: 1px solid var(--line); }
+.br-chip--navy { background: var(--darknavy); }
+.br-chip--offwhite { background: var(--offwhite); }
+.br-chip--denim { background: var(--denim); }
+.br-chip--red { background: var(--red); }
+.br-swatch figcaption { padding: 0.7rem 0.9rem; display: grid; gap: 0.1rem; font-size: 0.9rem; }
+.br-swatch figcaption span { color: var(--muted); font-size: 0.82rem; }
+.br-table { margin-top: 1.5rem; }
+.br-dot { display: inline-block; width: 1.4rem; height: 1.4rem; border: 1px solid var(--line); vertical-align: middle; }
+.br-dot--bg { background: var(--bg); }
+.br-dot--card { background: var(--card); }
+.br-dot--fg { background: var(--fg); }
+.br-dot--muted { background: var(--muted); }
+.br-dot--line { background: var(--line); }
+.br-dot--link { background: var(--link); }
+.br-dot--red { background: var(--red); }
+
+/* Type */
+.br-type { display: flex; flex-direction: column; gap: 0.6rem; min-width: 0; }
+.br-display { font-size: clamp(2rem, 6vw, 2.8rem); line-height: 1.1; }
+.br-sans { font-weight: 650; }
+.br-date { font-size: 1.2rem; color: var(--link); }
+.br-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.88rem; color: var(--muted); overflow-wrap: anywhere; }
+
+/* Logo */
+.br-logos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 1rem; }
+.br-logo-tile {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem;
+  min-height: 180px; background: var(--card); border: 1px solid var(--line); padding: 1.25rem;
+}
+.br-logo-tile .br-cap { margin: 0; }
+.br-logo-big { width: 112px; height: 112px; font-size: 4.3rem; padding: 0 0 16px 8px; }
+/* Same badge as it looks in the other mode: swap the two base colours. */
+.br-logo-tile--invert { background: var(--fg); }
+.br-logo-tile--invert .site-logo { background: var(--bg); color: var(--fg); }
+.br-logo-tile--invert .br-cap { color: var(--bg); opacity: 0.75; }
+
+/* Buttons and panels */
+.br-btn { min-height: 2.75rem; display: inline-flex; align-items: center; font-weight: 400; font-size: 1rem; }
+.br-plain { background: var(--card); border: 1px solid var(--line); padding: 1.5rem; }
+.grid h3 { margin-bottom: 0.5rem; }
+
+/* Lists, rules, tabs */
+.br-dash { list-style: none; display: grid; gap: 0.35rem; }
+.br-dash li::before { content: "– "; color: var(--red); }
+.br-rule { border: none; border-top: 1px solid var(--line); margin: 1.25rem 0; }
+.br-tabs > label { min-height: 2.75rem; font-weight: 400; font-size: 1rem; }
+.br-tab-panel, .br-tabs .rv-tab-panel { padding: 0.9rem 1rem; background: var(--card); border: 1px solid var(--line); border-top: none; }
+
+/* Doodles */
+.br-doodles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 1rem; }
+.br-doodle { padding: 0.75rem; text-align: center; }
+.br-doodle svg { display: block; width: 100%; height: auto; }
+.br-doodle figcaption { margin-top: 0.25rem; color: var(--muted); }
+.br-doodle svg text { font-family: var(--rv-hand); }
+
+@media (max-width: 480px) {
+  .site-nav { display: none; }
+  .br-logo-big { width: 88px; height: 88px; font-size: 3.4rem; padding: 0 0 12px 6px; }
+}
