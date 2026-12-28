@@ -1,9 +1,9 @@
 // rv explorer: three panes — file tree · contents (headings of the open page) · tabbed viewer.
-// Pairs with the .rv-explorer styles in theme.css. Used by q-research and q-notes index pages.
+// Pairs with the .rv-explorer styles in theme.css. Used by q-drafts and q-notes index pages.
 //
 // Page markup: <div class="rv-explorer" id="rvExplorer"></div>, then a manifest and this script:
 //   window.RV_EXPLORER = {
-//     title: "q-research", subtitle: "…",
+//     title: "q-drafts", subtitle: "…",
 //     items: [{ path: "topics/family/ap-vs-ib/ap-vs-ib-paper-draft.html",
 //               group: ["family", "ap-vs-ib"], label: "AP vs IB (paper)", meta: "2026-12-05" }, …]
 //   };
