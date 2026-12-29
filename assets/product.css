@@ -38,6 +38,10 @@ a:hover { color: var(--red); }
 .btn[aria-disabled="true"] { opacity: 0.6; cursor: default; pointer-events: none; }
 
 /* Illustration of a rendered Markdown document (not a screenshot). */
+/* Real screenshot in a product card: 16:10 frame; phone shots sit centred. */
+.shot { border: 1px solid var(--line); background: var(--bg); overflow: hidden; }
+.shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; }
+.shot.phone img { object-fit: contain; object-position: center; padding: 0.6rem 0; box-sizing: border-box; }
 .doc { border: 1px solid var(--line); background: var(--bg); padding: 1rem 1.1rem; font-size: 0.8rem; line-height: 1.45; }
 .doc .bar { display: flex; gap: 0.35rem; margin-bottom: 0.8rem; }
 .doc .bar i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }

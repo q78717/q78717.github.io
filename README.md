@@ -19,7 +19,7 @@ Live on GitHub Pages (2026-12-20). Open items: `todos.md`, section "q78717.githu
 
 - `index.html`: Main typeface showcase hub.
 - `arclight.html`, `fjellrune.html`, `rondel.html`, `vektra.html`: Individual typeface specimen/landing pages.
-- `md-folio/`, `bookmarks-grid/`, `timers/`: App product, privacy and support pages.
+- `md-folio/`, `bookmarks-grid/`, `timers/`: App product, privacy and support pages (`md-folio/assets/`: card screenshots and the share image).
 - `goals/`, `fdk/`: Privacy and support pages (no product page yet).
 - `coming-soon.html`: Previous placeholder page.
 - `brand.html`: Brand reference (unlisted, `noindex`): every brand element live, with light/dark and Hand-Drawn/Simple toggles.
