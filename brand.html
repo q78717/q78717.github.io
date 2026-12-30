@@ -174,12 +174,13 @@
     </div>
 
     <footer class="site-footer">
-      <span>© 2026 rv · Brand reference</span>
+      <span>© <span id="year">2026</span> rv · Brand reference</span>
       <nav aria-label="Footer">
         <a href="https://rvonai.com">rvonai.com</a>
         <a href="./">More from rv</a>
       </nav>
     </footer>
   </main>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>
