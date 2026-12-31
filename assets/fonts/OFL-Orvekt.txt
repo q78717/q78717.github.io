@@ -1,4 +1,4 @@
-Copyright 2026 The Vektra Project Authors (https://github.com/q78717/font-vektra)
+Copyright 2026 The Orvekt Project Authors (https://github.com/q78717/font-orvekt)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

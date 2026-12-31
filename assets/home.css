@@ -3,7 +3,7 @@
 @font-face { font-family: "Rondel Ring"; src: url("fonts/RondelRing-Regular.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "Rondel Coin"; src: url("fonts/RondelCoin-Regular.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "Fjellrune"; src: url("fonts/Fjellrune-Regular.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "Vektra"; src: url("fonts/Vektra-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Orvekt"; src: url("fonts/Orvekt-Regular.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "Arclight"; font-weight: 300; src: url("fonts/Arclight-Light.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "Arclight"; font-weight: 400; src: url("fonts/Arclight-Regular.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "Arclight"; font-weight: 700; src: url("fonts/Arclight-Bold.woff2") format("woff2"); font-display: swap; }
@@ -58,7 +58,7 @@ h2.section::after { content: ""; flex: 1; height: 1px; background: var(--line); 
 .ring { font-family: "Rondel Ring", sans-serif; }
 .coin { font-family: "Rondel Coin", sans-serif; }
 .fjell { font-family: "Fjellrune", sans-serif; }
-.vektra { font-family: "Vektra", sans-serif; }
+.orvekt { font-family: "Orvekt", sans-serif; }
 .arc { font-family: "Arclight", sans-serif; letter-spacing: 0.04em; }
 .arc-l { font-weight: 300; } .arc-b { font-weight: 700; }
 .card p { color: var(--muted); }

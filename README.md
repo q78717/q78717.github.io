@@ -1,13 +1,13 @@
 # q78717.github.io
 
-GitHub Pages hub for `q78717`, showcasing open-source display typefaces (**Rondel**, **Fjellrune**, **Vektra**, **Arclight**) and the app product pages (**MD Folio**, **Bookmarks Grid**).
+GitHub Pages hub for `q78717`, showcasing open-source display typefaces (**Rondel**, **Fjellrune**, **Orvekt**, **Arclight**) and the app product pages (**MD Folio**, **Bookmarks Grid**).
 
 ## Goals
 - One public home for the typefaces and apps: specimens, product pages, privacy policies and support.
 - Host the shared rv theme (`assets/theme.css`, `theme.js`, `explorer.js`) that every rv site uses.
 
 ## Features
-- Typeface specimen pages: Rondel, Fjellrune, Vektra, Arclight.
+- Typeface specimen pages: Rondel, Fjellrune, Orvekt, Arclight.
 - Product, privacy and support pages: MD Folio, Bookmarks Grid, Timers; privacy and support for Goals and FDK.
 - The shared theme: light/dark tokens, theme toggle, `rv.` badge, document pages, explorer, opt-in brand look.
 - Brand reference page (`brand.html`, unlisted): colors, type, logo, buttons, panels, tabs, doodles and voice.
@@ -18,7 +18,7 @@ Live on GitHub Pages (2026-12-20). Open items: `todos.md`, section "q78717.githu
 ## Structure
 
 - `index.html`: Main typeface showcase hub.
-- `arclight.html`, `fjellrune.html`, `rondel.html`, `vektra.html`: Individual typeface specimen/landing pages.
+- `arclight.html`, `fjellrune.html`, `rondel.html`, `orvekt.html`: Individual typeface specimen/landing pages; `vektra.html` redirects to `orvekt.html` (Vektra was renamed 2026-12-31).
 - `md-folio/`, `bookmarks-grid/`, `timers/`: App product, privacy and support pages (`md-folio/assets/`: card screenshots and the share image).
 - `goals/`, `fdk/`: Privacy and support pages (no product page yet).
 - `coming-soon.html`: Previous placeholder page.
