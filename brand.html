@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="assets/brand.css">
   <script src="assets/theme.js"></script>
   <script src="assets/sketch.js"></script>
+  <script src="assets/rv-plot.js" defer></script>
   <script src="assets/brand.js" defer></script>
 </head>
 <body class="rv-brand">
@@ -153,6 +154,18 @@
       <figure class="rv-sketch br-doodle"><svg viewBox="0 0 240 180" data-doodle="magnifier" role="img" aria-label="Magnifier doodle"></svg><figcaption class="rv-hand">Magnifier</figcaption></figure>
     </div>
     <p class="status">Simple Rough.js drawings: navy outline, denim hachure, card-colour solid fill. No stock photos, gradients, shadows or emoji as art.</p>
+
+    <!-- Charts -->
+    <h2 class="section rv-hand" id="charts">Charts</h2>
+    <div class="rv-sketch">
+      <h3>Sample Score by Lab, 2023-01 to 2026-12</h3>
+      <div id="br-chart" aria-busy="true"></div>
+      <p class="rv-plot-key"><i></i>focus series<i class="faint"></i>others<i class="band"></i>likely range<i class="event"></i>one event</p>
+    </div>
+    <div class="br-minis">
+      <div id="br-minis" aria-busy="true"></div>
+    </div>
+    <p class="status">Data is drawn clean; decoration stays hand-drawn. <code>assets/rv-plot.js</code>: no frame, dotted grid, about three y ticks, years at the ends, denim focus line, faint others, one red event, labels at the line ends, crosshair tooltip (hover, tap or arrow keys). Small multiples get a title and a reading line each. Trend in a row: <span id="br-spark"></span> sample.</p>
 
     <h2 class="section rv-hand">Simple Variant</h2>
     <div class="rv-sketch">

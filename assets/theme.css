@@ -5,7 +5,8 @@
  *
  * Sections: tokens · toggle · badge · documents (.rv-doc) · cards (.rv-cards, inside .rv-doc) · tabs (.rv-tabs, inside .rv-doc) · explorer
  * (.rv-explorer, with explorer.js) · picture guides (.rv-guide) · brand look
- * (.rv-brand, .rv-hand, .rv-sketch, with sketch.js). Document and explorer rules apply only
+ * (.rv-brand, .rv-hand, .rv-sketch, with sketch.js) · clean charts (.rv-plot, .rv-multiples,
+ * .rv-spark, with rv-plot.js). Document and explorer rules apply only
  * inside their own classes, so pages that don't use them are unaffected.
  *
  * Mode: light by default, whatever the device uses; a saved choice (localStorage "theme",
@@ -389,3 +390,56 @@
 :root:not([data-look="simple"]) .rv-sketch.is-sketched { background: none; border-color: transparent; }
 :root[data-look="simple"] .rv-sketch > .rv-frame { display: none; }
 @media (max-width: 760px) { .rv-sketch { padding: 1.1rem; } }
+
+/* ---------- clean charts: .rv-plot, .rv-multiples, .rv-spark, drawn by rv-plot.js ----------
+   House chart style (2026-12-27): data clean, decoration hand-drawn. No frame, dotted grid,
+   thin round-joined lines, focus in denim, others faint, red only for one event or point,
+   shaded band for uncertainty, text-colour tooltip. A chart may sit inside a .rv-sketch.
+   Before data arrives, give the box aria-busy="true" for a grey placeholder of its final height. */
+.rv-plot { position: relative; width: 100%; min-width: 0; }
+.rv-plot-svg { display: block; width: 100%; overflow: visible; touch-action: pan-y; }
+.rv-plot-svg:focus { outline: none; }
+.rv-plot-svg:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.rv-plot text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 12px; font-variant-numeric: tabular-nums; }
+.rv-plot .tick { fill: var(--muted); }
+.rv-plot .grid { stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 3; }
+.rv-plot .line { fill: none; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.rv-plot .line.focus, .rv-spark .line.focus { stroke: var(--link); stroke-width: 1.8; }
+.rv-plot .line.faint { stroke: var(--fg); opacity: 0.22; }
+.rv-plot .band { fill: var(--link); fill-opacity: 0.14; stroke: none; }
+.rv-plot .event { stroke: var(--red); stroke-width: 1.2; stroke-dasharray: 5 4; }
+.rv-plot .event.muted { stroke: var(--muted); }
+.rv-plot .event-label { fill: var(--muted); font-size: 11px; }
+.rv-plot .end-label { fill: var(--muted); }
+.rv-plot .end-label.focus { fill: var(--link); font-weight: 600; }
+.rv-plot .cross { stroke: var(--fg); stroke-width: 1; stroke-dasharray: 3 3; }
+.rv-plot .dot, .rv-spark .dot { fill: var(--fg); }
+.rv-plot .dot.focus, .rv-spark .dot.focus { fill: var(--link); }
+.rv-plot .dot.hi { fill: var(--red); }
+.rv-plot-tip { position: absolute; z-index: 2; max-width: 260px; padding: 0.35rem 0.55rem; background: var(--fg); color: var(--bg); font-size: 0.82rem; line-height: 1.3; font-variant-numeric: tabular-nums; pointer-events: none; }
+.rv-plot-tip[hidden] { display: none; }
+.rv-plot-tip b { display: block; font-weight: 600; }
+.rv-plot[aria-busy="true"], .rv-multiples[aria-busy="true"] .rv-mini-plot { min-height: 240px; background: var(--line); opacity: 0.5; }
+.rv-multiples[aria-busy="true"] .rv-mini-plot { min-height: 90px; }
+/* One line of text under each chart: latest value left, short note right. */
+.rv-plot-read { display: flex; justify-content: space-between; gap: 0.6rem; margin: 0.25rem 0 0; font-size: 0.85rem; line-height: 1.35; font-variant-numeric: tabular-nums; }
+.rv-plot-latest { font-weight: 600; white-space: nowrap; }
+.rv-plot-note { color: var(--muted); text-align: right; }
+/* A key, when one is needed: one line of text with small symbols. */
+.rv-plot-key { margin: 0.3rem 0 0; font-size: 0.85rem; color: var(--muted); }
+.rv-plot-key i { display: inline-block; width: 18px; height: 0; margin: 0 0.35rem 0 0.6rem; vertical-align: middle; border-top: 2px solid var(--link); }
+.rv-plot-key i:first-child { margin-left: 0; }
+.rv-plot-key i.faint { border-top-color: var(--fg); opacity: 0.3; }
+.rv-plot-key i.band { height: 10px; border: 0; background: var(--link); opacity: 0.18; }
+.rv-plot-key i.event { border-top: 2px dashed var(--red); }
+/* Small multiples: four or five columns (--rv-cols), two on phones. */
+.rv-multiples { display: grid; grid-template-columns: repeat(var(--rv-cols, 4), minmax(0, 1fr)); gap: 1.4rem 1.2rem; }
+.rv-mini { margin: 0; min-width: 0; }
+.rv-mini-title { font-size: 0.9rem; font-weight: 600; line-height: 1.3; text-wrap: balance; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.rv-mini .rv-plot text { font-size: 10px; }
+.rv-mini .rv-plot-read { font-size: 0.8rem; }
+.rv-spark { display: inline-block; vertical-align: middle; overflow: visible; }
+.rv-spark .line { fill: none; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.rv-plot-csv { font-size: 0.85rem; }
+@media (max-width: 760px) { .rv-multiples { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem 0.9rem; } }
+@media print { .rv-plot, .rv-mini { break-inside: avoid; } .rv-plot-tip { display: none; } }

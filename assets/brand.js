@@ -79,3 +79,31 @@
 
   new MutationObserver(drawAll).observe(root, { attributes: true, attributeFilter: ["data-look"] });
 })();
+
+// Sample clean charts (rv-plot.js): made-up quarterly scores for four labs.
+(function () {
+  if (!window.rvPlot) return;
+  var labs = ["Lab A", "Lab B", "Lab C", "Lab D"], base = [40, 34, 30, 22], rate = [5.2, 4.1, 3.6, 4.4];
+  function series(k) {
+    var out = [];
+    for (var i = 0; i < 16; i++) {
+      var q = "20" + (23 + Math.floor(i / 4)) + "-" + ["01", "04", "07", "10"][i % 4] + "-01";
+      out.push([q, Math.round((base[k] + rate[k] * i + 3 * Math.sin(i * 1.7 + k)) * 10) / 10]);
+    }
+    return out;
+  }
+  var data = labs.map(function (_, k) { return series(k); });
+  rvPlot.line("#br-chart", {
+    title: "Sample score by lab",
+    series: labs.map(function (name, k) { return { name: name, data: data[k], focus: k === 0 }; }),
+    band: data[0].map(function (d) { return [d[0], d[1] - 4, d[1] + 4]; }),
+    events: [{ x: "2025-01-01", label: "New test" }]
+  });
+  rvPlot.multiples("#br-minis", {
+    items: labs.map(function (name, k) {
+      var d = data[k], a = d[d.length - 5][1], b = d[d.length - 1][1];
+      return { title: name, data: d, note: (b >= a ? "+" : "") + (b - a).toFixed(1) + " in a year" };
+    })
+  });
+  rvPlot.spark("#br-spark", data[0].map(function (d) { return d[1]; }), { label: "Lab A trend" });
+})();
